@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="ur" dir="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#030712">
+<title>KHR GPS TIMEMARK CAMERA 3D PRO V5.8.46 ENTERPRISE</title>
+<style>
+:root{--bg:#030712;--panel:rgba(11,21,38,.82);--border:rgba(56,189,248,.28);--text:#f0f9ff;--muted:#8ea5c4;--green:#10b981;--blue:#38bdf8;--warn:#f59e0b;--red:#ef4444}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+.bg-3d{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 20% 10%,rgba(56,189,248,.16),transparent 40%),radial-gradient(circle at 80% 80%,rgba(16,185,129,.14),transparent 42%),#030712}
+.bg-grid-plane{position:absolute;left:-50%;right:-50%;bottom:-35%;height:85%;background-image:linear-gradient(to right,rgba(56,189,248,.12) 1px,transparent 1px),linear-gradient(to bottom,rgba(56,189,248,.12) 1px,transparent 1px);background-size:46px 46px;transform:perspective(520px) rotateX(68deg);animation:gridScroll 16s linear infinite}
+@keyframes gridScroll{to{background-position:0 46px}}
+.app-shell{max-width:520px;margin:auto;min-height:100dvh;position:relative;z-index:1;border-inline:1px solid rgba(148,184,224,.14);backdrop-filter:blur(2px)}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:rgba(6,13,25,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;text-shadow:0 0 14px rgba(56,189,248,.45)}
+.brand-orb{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--blue) 45%,#0284c7);box-shadow:0 0 14px var(--blue)}
+.brand-badge{background:linear-gradient(135deg,var(--green),var(--blue));color:#031018;font-size:10px;padding:2px 7px;border-radius:999px}
+.top-actions{display:flex;gap:6px}.icon-btn,.cam-chip{background:rgba(15,29,52,.88);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:11px;cursor:pointer}
+.view{display:none;padding-bottom:84px}.view.active{display:block;animation:fadeSlide .25s ease}@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.section-pad{padding:14px}
+.tilt-card,.kpi-card{background:linear-gradient(145deg,rgba(16,31,56,.9),rgba(8,16,31,.95));border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:13px;box-shadow:0 18px 36px #0008,inset 0 1px #ffffff1c;position:relative;overflow:hidden}
+.tilt-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#38bdf81c,transparent 40%,#10b98112)}
+.card-title{font-size:13px;font-weight:700;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.hero-3d{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;min-height:134px}
+.globe-scene{width:116px;height:116px;perspective:600px;display:flex;align-items:center;justify-content:center;margin:auto;position:relative}
+.globe-3d{width:82px;height:82px;border-radius:50%;position:relative;transform-style:preserve-3d;animation:spinGlobe 12s linear infinite;background:radial-gradient(circle at 30% 30%,#38bdf859,#030a18eb);box-shadow:0 0 28px #38bdf873,inset 0 0 22px #10b98159;border:1px solid #38bdf8a6}
+.globe-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid #38bdf88c}.r1{transform:rotateY(30deg)}.r2{transform:rotateY(90deg);border-color:#10b9818c}.r3{transform:rotateX(70deg);border-color:#818cf88c}
+.sat-orbit{position:absolute;width:108px;height:108px;border:1px dashed #7dd3fc73;border-radius:50%;transform:rotateX(68deg);animation:orbitSpin 6s linear infinite}.sat-dot{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399;position:absolute;top:-4px;left:50%}
+@keyframes spinGlobe{to{transform:rotateY(360deg) rotateX(12deg)}}@keyframes orbitSpin{to{transform:rotateX(68deg) rotateZ(360deg)}}
+.hero-metrics{display:flex;flex-direction:column;gap:5px}.hero-time{font-size:20px;font-weight:800;text-shadow:0 0 16px #38bdf88c}.hero-sub{font-size:11px;color:#cbd5e1;line-height:1.5}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;background:#10b98129;color:#6ee7b7;border:1px solid #10b98159}.pill.warn{background:#f59e0b29;color:#fcd34d;border-color:#f59e0b59}.pill.bad{background:#ef444429;color:#fca5a5;border-color:#ef444459}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:13px}.kpi-card{margin:0;border-radius:16px;padding:12px}.kpi-label{font-size:11px;color:var(--muted)}.kpi-val{font-size:20px;font-weight:800}.blue{color:#7dd3fc}.green{color:#6ee7b7}.warn{color:#fcd34d}
+.iso-chart{display:flex;align-items:flex-end;justify-content:space-around;height:126px;padding:12px 6px 6px;gap:10px}.iso-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}.iso-bar{width:30px;min-height:10px;border-radius:8px 8px 4px 4px;background:linear-gradient(#38bdf8,#0284c7 65%,#0369a1);box-shadow:6px -4px #7dd3fc47,0 10px 20px #0284c773;transition:height .4s}.iso-bar.g{background:linear-gradient(#34d399,#059669 65%,#047857)}.iso-bar.p{background:linear-gradient(#a78bfa,#6366f1 65%,#4338ca)}.iso-bar.a{background:linear-gradient(#fbbf24,#d97706 65%,#b45309)}.iso-lbl{font-size:10px;color:var(--muted)}.iso-num{font-size:11px;font-weight:bold}
+.radar-row{display:flex;align-items:center;gap:14px}.radar-box{width:78px;height:78px;border-radius:50%;position:relative;background:radial-gradient(circle,#10b98138,#040c18eb 70%);border:1.5px solid #10b9818c;overflow:hidden;flex-shrink:0}.radar-sweep{position:absolute;inset:0;background:conic-gradient(from 0deg,#10b9818c,transparent 65deg);animation:radarTurn 2.8s linear infinite}@keyframes radarTurn{to{transform:rotate(360deg)}}
+.gps-check-control{display:flex;align-items:center;gap:9px;margin:12px 0 0;padding:11px 12px;border:1px solid #ef444477;border-radius:12px;background:linear-gradient(110deg,#7f1d1d38,#0b1729e8);color:#fecaca;font-size:12px;font-weight:800;cursor:pointer}
+.gps-check-control input{width:19px;height:19px;margin:0;accent-color:#ef4444;flex:0 0 auto}
+.gps-check-control small{margin-left:auto;color:#fca5a5;font-size:10px;font-weight:600}
+.gps-check-control:has(input:checked){border-color:#10b98188;background:linear-gradient(110deg,#064e3b55,#0b1729e8);color:#a7f3d0}
+.gps-check-control:has(input:checked) small{color:#6ee7b7}
+
+.btn{background:rgba(16,33,60,.9);color:var(--text);border:1px solid var(--border);border-radius:11px;padding:9px 13px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}.btn.primary{background:linear-gradient(135deg,var(--green),#059669);color:#03130d;border:0}.btn.info{background:linear-gradient(135deg,var(--blue),#0284c7);color:#04111c;border:0}.btn.danger{background:#ef444429;color:#fca5a5;border-color:#ef444459}.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.camera-stage{position:relative;width:100%;aspect-ratio:3/4;background:#02060d;overflow:hidden;border-bottom:1px solid var(--border)}
+#videoFeed,#previewCanvas{width:100%;height:100%;object-fit:cover;display:block}
+#videoFeed{transform-origin:center center}
+.grid-overlay{position:absolute;inset:0;pointer-events:none;display:none;background-image:linear-gradient(to right,#ffffff2e 1px,transparent 1px),linear-gradient(to bottom,#ffffff2e 1px,transparent 1px);background-size:33.33% 33.33%}.grid-overlay.show{display:block}
+.cam-top-controls{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;z-index:6}.cam-chip{background:#060c16c7;backdrop-filter:blur(10px);color:#fff;border-radius:999px;padding:7px 11px}
+.zoom-box{position:absolute;left:10px;bottom:165px;display:flex;flex-direction:column;gap:6px;z-index:6}.zoom-btn{width:36px;height:36px;border-radius:50%;background:#060c16c7;color:#fff;border:1px solid var(--border);font-size:11px;font-weight:700}.zoom-btn.active{background:var(--blue);color:#03101a}
+.live-stamp-card{position:absolute;left:10px;right:10px;bottom:10px;background:#060e1bd9;backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:14px;padding:10px 12px;z-index:6;font-size:11px;line-height:1.6;box-shadow:0 12px 30px #0009}
+.stamp-verified{display:flex;align-items:center;color:#34d399;font-weight:700;font-size:11px;margin-bottom:3px}
+.mode-tabs{display:flex;gap:6px;padding:10px 12px 6px;overflow-x:auto;scrollbar-width:none}.mode-tab{background:#0f1d34cc;color:var(--muted);border:1px solid rgba(148,184,224,.14);border-radius:999px;padding:6px 12px;font-size:12px;white-space:nowrap}.mode-tab.active{background:linear-gradient(135deg,var(--blue),var(--green));color:#04111c;font-weight:800;border:0}
+.shutter-row{display:flex;align-items:center;justify-content:space-around;padding:10px 16px 14px}.thumb-preview{width:48px;height:48px;border-radius:12px;background:#0f1d34;border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);cursor:pointer}.thumb-preview img{width:100%;height:100%;object-fit:cover}.shutter-btn{width:72px;height:72px;border-radius:50%;background:#fff;border:5px solid #38bdf8a6;cursor:pointer;box-shadow:0 0 28px #38bdf873}
+.field-group{margin-bottom:10px}label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}input,select,textarea{width:100%;background:#081222e6;color:var(--text);border:1px solid var(--border);border-radius:11px;padding:10px;font-size:13px;font-family:inherit}
+.record-card{background:linear-gradient(155deg,#101f38dc,#070e1bef);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:0 12px 26px #0007}.record-img{width:100%;max-height:280px;object-fit:contain;background:#02060d;display:block}.record-body{padding:11px 12px;font-size:12px;line-height:1.7}.tag{font-size:10px;padding:2px 8px;border-radius:999px;background:#38bdf829;color:#7dd3fc}
+.bottom-nav{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);width:calc(100% - 16px);max-width:504px;background:#081120e8;backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:18px;display:grid;grid-template-columns:repeat(4,1fr);z-index:40;box-shadow:0 16px 34px #000a}.nav-btn{background:none;border:0;color:var(--muted);padding:10px 4px;font-size:11px;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}.nav-btn.active{color:var(--blue);font-weight:800;transform:translateY(-2px)}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#0c1e38f5;color:#fff;border:1px solid var(--blue);padding:9px 16px;border-radius:999px;font-size:12px;z-index:100;display:none;max-width:92%;text-align:center}.toast.show{display:block}
+.small-note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:8px}
+@media(max-width:380px){.brand{font-size:12px}.icon-btn{padding:6px 7px;font-size:10px}.hero-3d{grid-template-columns:100px 1fr}.globe-scene{transform:scale(.88)}}
+html[lang="en"] body{font-family:system-ui,"Segoe UI",Arial,sans-serif}html[lang="en"]{direction:ltr}html[lang="en"] .app-shell{text-align:left}html[lang="en"] .hero-metrics,html[lang="en"] .radar-row{text-align:left}
+
+/* V4.3 PREMIUM COMPACT UI + GPS / DATA AUDIT FIXES */
+.camera-stage{aspect-ratio:3/4;}
+.cam-top-controls{left:9px;right:9px;gap:6px;}
+.cam-chip{padding:6px 9px;font-size:10px;border-radius:999px;min-height:30px;box-shadow:0 5px 16px #0005;}
+.zoom-box{left:9px;bottom:calc(var(--stamp-height, 150px) + 14px);gap:5px;}
+.zoom-btn{width:31px;height:31px;font-size:10px;border-radius:50%;}
+.live-stamp-card{left:9px;right:9px;bottom:9px;padding:8px 10px;border-radius:12px;font-size:10px;line-height:1.48;}
+.stamp-verified{font-size:10px;margin-bottom:2px;}
+#liveMapThumb{width:62px!important;height:44px!important;border-radius:7px!important;flex:0 0 62px;}
+#liveMapLink{gap:7px!important;margin-top:5px!important;}
+#liveMapLabel{font-size:9px!important;}
+.mode-tabs{gap:5px;padding:8px 10px 4px;scroll-snap-type:x proximity;}
+.mode-tab{padding:5px 9px;font-size:10px;min-height:29px;border-radius:999px;scroll-snap-align:start;}
+.shutter-row{justify-content:space-evenly;padding:8px 12px 10px;gap:12px;min-height:66px;}
+.thumb-preview{width:39px;height:39px;border-radius:10px;font-size:8px;flex:0 0 39px;}
+.shutter-btn{width:56px;height:56px;flex:0 0 56px;border-width:4px;box-shadow:0 0 18px #38bdf85c;}
+.shutter-row .btn{padding:7px 10px;font-size:10px;border-radius:10px;min-height:34px;}
+.small-note{font-size:9px;line-height:1.45;margin-top:5px;}
+.bottom-nav{bottom:7px;width:calc(100% - 18px);max-width:504px;border-radius:14px;min-height:48px;box-shadow:0 10px 24px #0009;}
+.nav-btn{padding:6px 3px;font-size:9px;gap:1px;min-height:44px;}
+.nav-btn span:first-child{font-size:15px;line-height:1.15;}
+.nav-btn span:last-child{font-size:8px;letter-spacing:.1px;}
+.nav-btn.active{transform:translateY(-1px);}
+.btn{padding:7px 10px;font-size:10px;border-radius:9px;}
+.icon-btn{padding:6px 8px;font-size:10px;border-radius:9px;}
+@media(max-width:380px){
+  .cam-chip{padding:5px 8px;font-size:9px;min-height:28px;}
+  .zoom-box{bottom:calc(var(--stamp-height, 145px) + 12px);}
+  .zoom-btn{width:28px;height:28px;font-size:9px;}
+  .live-stamp-card{font-size:9px;padding:7px 8px;}
+  .mode-tabs{padding:7px 8px 3px;gap:4px;}
+  .mode-tab{font-size:9px;padding:5px 8px;}
+  .shutter-row{gap:8px;padding:7px 9px 9px;}
+  .thumb-preview{width:35px;height:35px;flex-basis:35px;}
+  .shutter-btn{width:51px;height:51px;flex-basis:51px;}
+  .shutter-row .btn{font-size:9px;padding:6px 8px;}
+  .nav-btn span:first-child{font-size:14px;}
+  .nav-btn span:last-child{font-size:7px;}
+}
+@media(min-width:600px){
+  .camera-stage{max-height:760px;}
+  .shutter-btn{width:60px;height:60px;flex-basis:60px;}
+}
+
+.location-map-link{color:#7dd3fc;text-decoration:underline;text-underline-offset:3px;font-weight:700;cursor:pointer}.location-map-link:active{color:#a7f3d0}
+/* V4.7 CAMERA VIEW REFINEMENT — layout only; existing camera/GPS logic is unchanged */
+.camera-stage{
+  height:min(74dvh,760px);
+  min-height:430px;
+  aspect-ratio:auto;
+}
+.mode-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  padding:6px 9px 3px;
+  overflow:visible;
+}
+.mode-tab{
+  min-width:0;
+  padding:6px 5px;
+  min-height:31px;
+  font-size:10px;
+  text-align:center;
+}
+.shutter-row{
+  justify-content:space-between;
+  gap:7px;
+  padding:6px 9px 7px;
+  min-height:60px;
+}
+.shutter-row .btn{
+  padding:6px 8px;
+  min-height:33px;
+  font-size:9px;
+  white-space:nowrap;
+}
+.thumb-preview{width:36px;height:36px;flex:0 0 36px}
+.shutter-btn{width:52px;height:52px;flex:0 0 52px}
+@media(max-width:380px){
+  .camera-stage{height:min(72dvh,700px);min-height:390px}
+  .mode-tab{font-size:9px;padding:5px 3px}
+  .shutter-row{gap:5px;padding-left:7px;padding-right:7px}
+  .shutter-row .btn{font-size:8px;padding:5px 6px}
+  .shutter-btn{width:48px;height:48px;flex-basis:48px}
+}
+
+/* V4.8 — larger camera preview and more compact lower capture controls */
+.camera-stage{
+  height:min(82dvh,820px);
+  min-height:480px;
+  aspect-ratio:auto;
+}
+.mode-tabs{
+  gap:4px;
+  padding:4px 8px 2px;
+}
+.mode-tab{
+  min-height:27px;
+  padding:4px 4px;
+  font-size:9px;
+}
+.shutter-row{
+  min-height:51px;
+  gap:5px;
+  padding:4px 8px 5px;
+}
+.thumb-preview{
+  width:32px;
+  height:32px;
+  flex:0 0 32px;
+}
+.shutter-btn{
+  width:46px;
+  height:46px;
+  flex:0 0 46px;
+}
+.shutter-row .btn{
+  min-height:29px;
+  padding:5px 6px;
+  font-size:8px;
+}
+#view-camera > .section-pad{
+  padding:3px 9px 5px;
+}
+#view-camera .small-note{
+  margin-top:1px;
+  font-size:8px;
+  line-height:1.25;
+}
+@media(max-width:380px){
+  .camera-stage{
+    height:min(80dvh,780px);
+    min-height:450px;
+  }
+  .mode-tabs{padding:3px 6px 1px;gap:3px}
+  .mode-tab{font-size:8px;padding:4px 2px;min-height:25px}
+  .shutter-row{gap:4px;padding:3px 6px 4px;min-height:47px}
+  .thumb-preview{width:29px;height:29px;flex-basis:29px}
+  .shutter-btn{width:42px;height:42px;flex-basis:42px}
+  .shutter-row .btn{font-size:7px;padding:4px 5px;min-height:27px}
+}
+
+
+/* V4.9 — compact capture controls and softly transparent top bar */
+.top-bar{
+  background:rgba(6,13,25,.68);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+.shutter-row{
+  min-height:46px;
+  gap:4px;
+  padding:3px 7px 4px;
+}
+.thumb-preview{
+  width:27px;
+  height:27px;
+  flex:0 0 27px;
+}
+.shutter-btn{
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+}
+.shutter-row .btn{
+  min-height:26px;
+  padding:4px 5px;
+  font-size:8px;
+}
+.mode-tabs{
+  padding:3px 7px 1px;
+  gap:3px;
+}
+.mode-tab{
+  min-height:24px;
+  padding:3px 3px;
+  font-size:8px;
+}
+@media(max-width:380px){
+  .shutter-row{min-height:43px;padding:2px 5px 3px;gap:3px}
+  .thumb-preview{width:25px;height:25px;flex-basis:25px}
+  .shutter-btn{width:37px;height:37px;flex-basis:37px}
+  .shutter-row .btn{font-size:7px;padding:3px 4px;min-height:24px}
+  .mode-tabs{padding:2px 5px 1px;gap:2px}
+  .mode-tab{font-size:7px;min-height:22px;padding:3px 2px}
+}
+
+
+/* V5.0 ULTIMATE — additive status, search and voice controls */
+.v5-status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 13px}
+.v5-status{background:rgba(5,14,28,.72);border:1px solid var(--border);border-radius:12px;padding:10px;min-width:0}
+.v5-status small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}
+.v5-status strong{display:block;font-size:12px;overflow-wrap:anywhere}
+.v5-search{margin:10px 0 12px}
+.v5-search input{border-radius:12px;padding:12px}
+.v5-voice{margin-top:6px}
+.v5-hash{font-size:10px;color:#7dd3fc;overflow-wrap:anywhere}
+.v5-status-good{color:#6ee7b7}.v5-status-warn{color:#fcd34d}
+@media(min-width:600px){.app-shell{max-width:560px}.v5-status-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+/* V5.1 THREE INTERFACES — additive presentation layer; default keeps V5.0 appearance */
+.interface-select{
+  max-width:104px;min-width:92px;background:rgba(15,29,52,.92);color:var(--text);
+  border:1px solid var(--border);border-radius:10px;padding:7px 5px;font:700 10px system-ui;
+  outline:none;cursor:pointer
+}
+.interface-select option{background:#0b1526;color:#f0f9ff}
+
+/* Interface 2: clean, bright business workspace */
+body[data-interface="light"]{
+  --bg:#eef3f8;--panel:#ffffff;--border:rgba(37,99,235,.22);--text:#172033;--muted:#64748b;
+  background:#eef3f8;color:#172033
+}
+body[data-interface="light"] .bg-3d{
+  background:radial-gradient(circle at 15% 5%,#dbeafe,transparent 42%),radial-gradient(circle at 90% 80%,#ccfbf1,transparent 40%),#eef3f8
+}
+body[data-interface="light"] .bg-grid-plane{opacity:.12}
+body[data-interface="light"] .app-shell{background:rgba(241,245,249,.78);border-color:#cbd5e1}
+body[data-interface="light"] .top-bar,
+body[data-interface="light"] .bottom-nav{background:rgba(255,255,255,.94);border-color:#cbd5e1}
+body[data-interface="light"] .brand{color:#0f172a;text-shadow:none}
+body[data-interface="light"] .icon-btn,
+body[data-interface="light"] .cam-chip,
+body[data-interface="light"] .interface-select,
+body[data-interface="light"] .btn,
+body[data-interface="light"] .mode-tab{
+  background:#fff;color:#1e293b;border-color:#cbd5e1
+}
+body[data-interface="light"] .interface-select option{background:#fff;color:#172033}
+body[data-interface="light"] .tilt-card,
+body[data-interface="light"] .kpi-card,
+body[data-interface="light"] .record-card{
+  background:linear-gradient(145deg,#fff,#f8fafc);border-color:#cbd5e1;
+  box-shadow:0 8px 24px rgba(15,23,42,.07)
+}
+body[data-interface="light"] .tilt-card:before{background:linear-gradient(125deg,#dbeafe80,transparent 45%,#ccfbf180)}
+body[data-interface="light"] input,
+body[data-interface="light"] select,
+body[data-interface="light"] textarea{
+  background:#fff;color:#172033;border-color:#cbd5e1
+}
+body[data-interface="light"] .hero-sub,
+body[data-interface="light"] #dashAddress{color:#475569!important}
+body[data-interface="light"] .hero-time{color:#1d4ed8;text-shadow:none}
+body[data-interface="light"] .kpi-label,
+body[data-interface="light"] .small-note,
+body[data-interface="light"] .iso-lbl{color:#64748b}
+body[data-interface="light"] .v5-status{background:#f8fafc;border-color:#cbd5e1}
+body[data-interface="light"] .record-body{color:#172033}
+body[data-interface="light"] .mode-tab.active{background:linear-gradient(135deg,#2563eb,#0d9488);color:#fff}
+body[data-interface="light"] .btn.primary{background:linear-gradient(135deg,#10b981,#059669);color:#052e22}
+body[data-interface="light"] .btn.info{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#082f49}
+
+/* Interface 3: carbon studio — restrained graphite with amber accents */
+body[data-interface="carbon"]{
+  --bg:#111315;--panel:#202326;--border:rgba(245,158,11,.28);--text:#f5f5f4;--muted:#a8a29e;
+  background:#111315;color:#f5f5f4
+}
+body[data-interface="carbon"] .bg-3d{
+  background:radial-gradient(circle at 18% 8%,rgba(245,158,11,.13),transparent 40%),radial-gradient(circle at 85% 82%,rgba(120,113,108,.13),transparent 42%),#111315
+}
+body[data-interface="carbon"] .bg-grid-plane{
+  background-image:linear-gradient(to right,rgba(245,158,11,.10) 1px,transparent 1px),linear-gradient(to bottom,rgba(245,158,11,.10) 1px,transparent 1px)
+}
+body[data-interface="carbon"] .top-bar,
+body[data-interface="carbon"] .bottom-nav{background:rgba(24,26,28,.96);border-color:#57534e}
+body[data-interface="carbon"] .brand{ text-shadow:0 0 12px rgba(245,158,11,.22)}
+body[data-interface="carbon"] .brand-orb{background:radial-gradient(circle at 30% 30%,#fff7ed,#f59e0b 48%,#92400e);box-shadow:0 0 14px #f59e0b}
+body[data-interface="carbon"] .brand-badge{background:linear-gradient(135deg,#fbbf24,#b45309);color:#1c1917}
+body[data-interface="carbon"] .tilt-card,
+body[data-interface="carbon"] .kpi-card,
+body[data-interface="carbon"] .record-card{
+  background:linear-gradient(145deg,#292c2f,#191b1d);border-color:#57534e;
+  box-shadow:0 16px 30px #0008,inset 0 1px #ffffff12
+}
+body[data-interface="carbon"] .tilt-card:before{background:linear-gradient(125deg,#f59e0b16,transparent 42%,#a8a29e0b)}
+body[data-interface="carbon"] .icon-btn,
+body[data-interface="carbon"] .cam-chip,
+body[data-interface="carbon"] .interface-select,
+body[data-interface="carbon"] .btn,
+body[data-interface="carbon"] .mode-tab{
+  background:#292c2f;color:#f5f5f4;border-color:#57534e
+}
+body[data-interface="carbon"] .interface-select option{background:#202326;color:#f5f5f4}
+body[data-interface="carbon"] input,
+body[data-interface="carbon"] select,
+body[data-interface="carbon"] textarea{background:#191b1d;color:#f5f5f4;border-color:#57534e}
+body[data-interface="carbon"] .v5-status{background:#191b1d;border-color:#57534e}
+body[data-interface="carbon"] .hero-time{color:#fbbf24;text-shadow:0 0 14px #f59e0b55}
+body[data-interface="carbon"] .hero-sub{color:#d6d3d1}
+body[data-interface="carbon"] .mode-tab.active{background:linear-gradient(135deg,#fbbf24,#b45309);color:#1c1917}
+body[data-interface="carbon"] .btn.primary{background:linear-gradient(135deg,#fbbf24,#d97706);color:#1c1917}
+body[data-interface="carbon"] .btn.info{background:linear-gradient(135deg,#a8a29e,#57534e);color:#111827}
+body[data-interface="carbon"] .iso-bar{background:linear-gradient(#fbbf24,#b45309 65%,#78350f);box-shadow:6px -4px #fbbf2440,0 10px 20px #b4530940}
+@media(max-width:390px){
+  .top-actions{gap:4px}
+  .interface-select{min-width:82px;max-width:88px;padding:6px 3px;font-size:9px}
+  .top-actions .icon-btn{padding:6px 7px;font-size:10px}
+}
+
+
+
+/* V5.2 CLEAN CAMERA — hide the upper camera tool strips and enlarge live preview.
+   Controls remain in the document; only their camera-overlay presentation is hidden. */
+#view-camera .camera-stage .cam-top-controls{
+  display:none !important;
+}
+#view-camera .camera-stage{
+  height:min(86dvh,860px);
+  min-height:490px;
+  aspect-ratio:auto;
+}
+@media(max-width:380px){
+  #view-camera .camera-stage{
+    height:min(84dvh,840px);
+    min-height:460px;
+  }
+}
+@media(min-width:600px){
+  #view-camera .camera-stage{
+    height:min(86dvh,860px);
+    max-height:860px;
+  }
+}
+
+
+/* V5.4 — compact visible header; preserve front/back camera control */
+body.camera-view-active .app-shell > .top-bar{
+  display:flex !important;
+  min-height:48px;
+  padding:4px 7px;
+  gap:5px;
+  align-items:center;
+}
+body.camera-view-active .top-bar .brand{
+  gap:5px;
+  font-size:10px;
+  line-height:1.1;
+  max-width:118px;
+}
+body.camera-view-active .top-bar .brand-orb{
+  width:8px;height:8px;flex:0 0 8px;
+}
+body.camera-view-active .top-bar .brand-badge{
+  font-size:8px;padding:2px 5px;
+}
+body.camera-view-active .top-actions{
+  gap:4px;align-items:center;
+}
+body.camera-view-active .top-actions .interface-select{
+  min-width:76px;max-width:84px;padding:5px 3px;font-size:9px;
+}
+body.camera-view-active .top-actions .icon-btn{
+  padding:5px 6px;font-size:9px;border-radius:8px;
+}
+/* Keep Grid/Gallery hidden, but show Flash and Front/Back Camera controls. */
+body.camera-view-active #view-camera .cam-top-controls:first-of-type{
+  display:none !important;
+}
+body.camera-view-active #view-camera #cameraSecondaryControls{
+  display:flex !important;
+  top:8px !important;
+  left:8px;right:8px;
+}
+body.camera-view-active #view-camera .camera-stage{
+  height:min(79dvh,790px);
+  min-height:430px;
+}
+@media(max-width:380px){
+  body.camera-view-active .app-shell > .top-bar{
+    min-height:44px;padding:3px 5px;
+  }
+  body.camera-view-active .top-bar .brand{
+    max-width:105px;font-size:9px;
+  }
+  body.camera-view-active .top-actions .interface-select{
+    min-width:68px;max-width:74px;font-size:8px;
+  }
+  body.camera-view-active .top-actions .icon-btn{
+    padding:4px 5px;font-size:8px;
+  }
+  body.camera-view-active #view-camera .camera-stage{
+    height:min(77dvh,770px);
+    min-height:410px;
+  }
+}
+
+</style>
+<meta name="application-version" content="5.8.46">
+</head>
+<body>
+<div class="bg-3d"><div class="bg-grid-plane"></div></div>
+<div class="app-shell">
+<header class="top-bar">
+  <div class="brand"><span class="brand-orb"></span><span>KHR GPS TIMEMARK CAMERA</span><span class="brand-badge">3D PRO V5.8.46 ENTERPRISE</span></div>
+  <div class="top-actions">
+    <select id="interfaceMode" class="interface-select" aria-label="Choose interface" title="Choose interface">
+      <option value="current">3D Current</option>
+      <option value="light">Light Pro</option>
+      <option value="carbon">Carbon Pro</option>
+    </select>
+    <button type="button" class="icon-btn" id="btnRefreshGps">📍 GPS</button>
+    <button type="button" class="icon-btn" id="btnSwitchCam" title="Open camera view">📷 Open Camera</button>
+  </div>
+</header>
+<div class="toast" id="toastBox"></div>
+
+<section class="view active" id="view-dashboard">
+<div class="section-pad">
+  <div class="tilt-card" data-tilt><div class="hero-3d">
+    <div class="globe-scene"><div class="sat-orbit"><div class="sat-dot"></div></div><div class="globe-3d"><div class="globe-ring r1"></div><div class="globe-ring r2"></div><div class="globe-ring r3"></div></div></div>
+    <div class="hero-metrics"><span class="pill" id="dashGpsPill"><span class="dot"></span> Searching for GPS lock</span><div class="hero-time" id="dashClock">--:--:--</div><div class="hero-sub" id="dashDate">Loading date...</div><div class="hero-sub" id="dashCoords" style="color:#7dd3fc">Lat: -- | Lng: --</div></div>
+  </div></div>
+<div class="tilt-card" data-tilt><div class="radar-row"><div class="radar-box"><div class="radar-sweep"></div></div><div style="flex:1;font-size:12px;line-height:1.7"><div style="font-weight:800;color:#6ee7b7">GPS Location Check Active</div><div id="dashAddress" title="Tap to open this GPS location in Google Maps" style="color:#cbd5e1;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px">Location: Lahore, Pakistan · Tap to open map</div><div id="dashCompany" style="color:#fde68a">Company: KHR Chemicals (Pvt) Ltd</div></div></div>
+    <label class="gps-check-control" for="gpsLocationCheckActive"><input type="checkbox" id="gpsLocationCheckActive" checked><span>GPS Location Check Active</span><small id="gpsCheckState">GPS monitoring enabled</small></label>
+    <div class="btn-row" style="margin-top:12px"><button type="button" class="btn info" style="flex:1" id="btnGoCamera">📷 Open Camera</button><button type="button" class="btn primary" style="flex:1" id="btnQuickExport">📊 CSV Report</button></div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card" data-tilt><div class="kpi-label">Total Saved Photos</div><div class="kpi-val blue" id="kpiTotal">0</div></div>
+    <div class="kpi-card" data-tilt><div class="kpi-label">Today's Activities</div><div class="kpi-val green" id="kpiToday">0</div></div>
+    <div class="kpi-card" data-tilt><div class="kpi-label">GPS Accuracy</div><div class="kpi-val" id="kpiAcc">±--m</div></div>
+    <div class="kpi-card" data-tilt><div class="kpi-label">Location Alerts</div><div class="kpi-val warn" id="kpiAlerts">0</div></div>
+  </div>
+  <div class="tilt-card" id="v5SystemCard">
+    <div class="card-title"><span>⚡ NEXT GEN SYSTEM MONITOR</span><span class="tag">LIVE STATUS</span></div>
+    <div class="v5-status-grid">
+      <div class="v5-status"><small>Internet</small><strong id="v5NetworkStatus">Checking…</strong></div>
+      <div class="v5-status"><small>GPS Fix</small><strong id="v5GpsStatus">Waiting…</strong></div>
+      <div class="v5-status"><small>Battery</small><strong id="v5BatteryStatus">Not available</strong></div>
+      <div class="v5-status"><small>Local Records</small><strong id="v5StorageStatus">Checking…</strong></div>
+    </div>
+    <div class="small-note" id="v5SystemNote">Status is read from this device. Browser support and permissions may affect availability.</div>
+  </div>
+  <div class="tilt-card" data-tilt><div class="card-title"><span>3D Activity Graph</span><span class="tag">LIVE</span></div>
+    <div class="iso-chart">
+      <div class="iso-col"><span class="iso-num" id="cntAtt">0</span><div class="iso-bar g" id="barAtt" style="height:14px"></div><span class="iso-lbl">Attendance</span></div>
+      <div class="iso-col"><span class="iso-num" id="cntVisit">0</span><div class="iso-bar" id="barVisit" style="height:14px"></div><span class="iso-lbl">Shop Visit</span></div>
+      <div class="iso-col"><span class="iso-num" id="cntDel">0</span><div class="iso-bar p" id="barDel" style="height:14px"></div><span class="iso-lbl">Door to Door</span></div>
+      <div class="iso-col"><span class="iso-num" id="cntIns">0</span><div class="iso-bar a" id="barIns" style="height:14px"></div><span class="iso-lbl">Other / Legacy</span></div>
+    </div>
+  </div>
+  
+</div>
+</section>
+
+<section class="view" id="view-camera">
+<div class="camera-stage">
+  <video id="videoFeed" autoplay playsinline muted></video><canvas id="previewCanvas" style="display:none"></canvas>
+  <div class="grid-overlay" id="gridOverlay"></div>
+  <div class="cam-top-controls"><button type="button" class="cam-chip" id="btnToggleGrid">⊞ Grid</button><button type="button" class="cam-chip" id="btnUploadFallback">🖼️ Gallery / File</button><input type="file" id="fileInputFallback" accept="image/*" style="display:none"></div>
+  <div class="cam-top-controls" id="cameraSecondaryControls" style="top:52px"><button type="button" class="cam-chip" id="btnTorch">🔦 Flash Off</button><button type="button" class="cam-chip" id="btnCameraMode">📷 Back Camera</button></div>
+  <div class="zoom-box"><button type="button" class="zoom-btn active" data-zoom="1">1x</button><button type="button" class="zoom-btn" data-zoom="1.5">1.5x</button><button type="button" class="zoom-btn" data-zoom="2">2x</button></div>
+  <div class="live-stamp-card" id="liveStampCard">
+    <div class="stamp-verified"><span>✔ KHR GPS TIMEMARK CAMERA — CAPTURE RECORD</span><span id="liveCodeBadge" style="margin-left:auto;color:#7dd3fc">#KHR-0000</span></div>
+    <div><strong id="liveDateTime">Date and time...</strong></div><div id="liveAddress" role="link" tabindex="0" title="Tap to open this GPS location in Google Maps" aria-label="Open current GPS location in Google Maps" style="color:#cbd5e1;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px">Loading address...</div><div id="liveCoords" style="color:#93c5fd;font-size:10px">Lat: --, Lng: --</div><div id="liveMetaLine" style="color:#fde68a;font-size:10px">Mode: Attendance</div><a id="liveMapLink" href="https://www.google.com/maps" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:9px;margin-top:7px;color:#fff;text-decoration:none"><img id="liveMapThumb" alt="GPS map preview" style="width:92px;height:66px;object-fit:cover;border-radius:9px;border:1px solid #38bdf8;display:none"><span id="liveMapLabel" style="font-size:10px;color:#7dd3fc">Map preview will appear when GPS is available</span></a>
+  </div>
+</div>
+<div class="mode-tabs" id="modeTabs"><button type="button" class="mode-tab active" data-mode="Attendance">Attendance</button><button type="button" class="mode-tab" data-mode="Shop Visit">Shop Visit</button><button type="button" class="mode-tab" data-mode="Door to Door">Door to Door</button></div>
+<div class="shutter-row"><div class="thumb-preview" id="lastThumbBox">No Photo</div><button type="button" class="shutter-btn" id="btnCapture" title="Capture Photo"></button><button type="button" class="btn" id="btnShareLatest">📤 Share</button><button type="button" class="btn" id="btnOpenSettings">⚙️ Details</button></div>
+<div class="section-pad"><div class="small-note">Note: Records are saved in IndexedDB. Flash is available only on the rear camera.</div></div>
+</section>
+
+<section class="view" id="view-history"><div class="section-pad">
+  <div class="tilt-card"><div class="card-title"><span>Saved Records</span><button type="button" class="btn danger" id="btnClearAll" style="padding:5px 10px">🗑️ Delete All</button></div><div class="btn-row"><button type="button" class="btn info" id="btnExportCsv">📊 CSV Report</button><button type="button" class="btn" id="btnExportJson">📦 JSON Backup</button><button type="button" class="btn" id="btnImportJson">📥 Restore JSON</button><input type="file" id="jsonInput" accept="application/json" hidden></div></div>
+  <div class="v5-search"><input id="v5RecordSearch" type="search" placeholder="🔎 Search code, staff, mode, date, address or note"></div>
+  <div class="small-note" id="v5SearchCount"></div>
+  <div id="recordsContainer"></div>
+</div></section>
+
+<section class="view" id="view-setup"><div class="section-pad"><div class="tilt-card">
+  <div class="card-title">Staff & Stamp Settings</div>
+  <div class="field-group"><label>Company Name</label><input id="cfgCompany" value="KHR Chemicals (Pvt) Ltd"></div>
+  <div class="field-group"><label>Staff / Representative Name</label><input id="cfgStaff" placeholder="Example: Amir Mubeen"></div>
+  <div class="field-group"><label>Staff Code / ID</label><input id="cfgStaffId" placeholder="Example: KHR-101"></div>
+  <div class="field-group"><label>Route / Area</label><input id="cfgRoute" placeholder="Example: Lahore, Daroghawala"></div>
+  <div class="field-group"><label>Quick Note (Printed on Photo)</label><input id="cfgNote" placeholder="Shop visit / delivery details"><button type="button" class="btn v5-voice" id="btnVoiceNote">🎙️ Voice Input</button><div class="small-note" id="v5VoiceStatus">Optional speech recognition; availability depends on your browser language and permissions.</div></div>
+  <div class="btn-row"><button type="button" class="btn primary" id="btnSaveConfig">💾 Save</button></div>
+</div>
+<div class="tilt-card" id="cloudSyncCard">
+  <div class="card-title">☁️ Cloud Connection & Device Approval <span class="tag">V5.0 SECURE</span></div>
+  <div class="field-group"><label>Firebase Web API Key</label><input id="firebaseApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Enter Firebase Web API Key"><div class="small-note">Enter the Web API Key from the same Firebase project configured for this app. The key is saved on this device. Restrict it in Google Cloud Console.</div></div>
+  <div class="field-group"><label>Google Apps Script Web App URL</label><input id="driveEndpoint" type="url" autocomplete="url" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec"><div class="small-note">Enter your trusted Apps Script Web App deployment URL. Only Google Apps Script Web App URLs are accepted.</div></div>
+  <div class="btn-row"><button type="button" class="btn primary" id="btnCloudSave">💾 Save Cloud Settings</button><button type="button" class="btn info" id="btnDeviceConnect">📲 Register / Connect Device</button><button type="button" class="btn" id="btnCheckApproval">✅ Check Approval</button></div>
+  <div class="small-note" id="cloudStatus">Connection has not started. Enter the API Key and save cloud settings.</div>
+  <div style="height:1px;background:var(--border);margin:14px 0"></div>
+  <div class="card-title">🔐 Admin Login</div>
+  <div class="field-group"><label>Admin Gmail</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin Email"><div class="small-note">Admin email is remembered on this device.</div></div>
+  <div class="field-group"><label>Admin Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"><div class="small-note">Use your browser password manager to securely save and autofill the password.</div></div>
+  <div class="btn-row"><button type="button" class="btn primary" id="btnAdminLogin">Admin Login</button><button type="button" class="btn danger" id="btnCloudLogout">Log Out</button></div>
+  <div class="small-note" id="adminStatus">Admin is not connected.</div>
+  <div class="btn-row" style="margin-top:10px"><button type="button" class="btn info" id="btnLoadDevices">👥 View Devices</button><button type="button" class="btn info" id="btnLoadDrive">🖼️ View Drive Photos</button></div>
+  <div id="adminResults" class="small-note">Log in as Admin to load devices or photos.</div>
+</div></div></section>
+
+<nav class="bottom-nav"><button type="button" class="nav-btn active" data-view="view-dashboard"><span>🌐</span><span>3D Dashboard</span></button><button type="button" class="nav-btn" data-view="view-camera"><span>📷</span><span>Camera</span></button><button type="button" class="nav-btn" data-view="view-history"><span>🗂️</span><span>Records</span></button><button type="button" class="nav-btn" data-view="view-setup"><span>⚙️</span><span>Settings</span></button></nav>
+</div>
+
+
+
+<script>
+
+(() => {
+"use strict";
+
+const KHR_INTERFACE_KEY = "khr_timemark_interface_v1";
+function initKHRInterfaceSelector(){
+  const picker = document.getElementById("interfaceMode");
+  if(!picker) return;
+  let saved = "current";
+  try { saved = localStorage.getItem(KHR_INTERFACE_KEY) || "current"; } catch(e) {}
+  if(!["current","light","carbon"].includes(saved)) saved = "current";
+  document.body.dataset.interface = saved;
+  picker.value = saved;
+  picker.addEventListener("change", () => {
+    const next = ["current","light","carbon"].includes(picker.value) ? picker.value : "current";
+    document.body.dataset.interface = next;
+    try { localStorage.setItem(KHR_INTERFACE_KEY, next); } catch(e) {}
+  });
+}
+initKHRInterfaceSelector();
+const CFG_KEY="khr_timemark_cfg_v3", LEGACY_REC_KEY="khr_timemark_recs_v2";
+const DB_NAME="KHR_Timemark_DB", STORE_NAME="records";
+const GPS_CHECK_KEY="khr_gps_location_check_active_v1";
+let gpsCheckEnabled=true;
+try{const savedGpsCheck=localStorage.getItem(GPS_CHECK_KEY);if(savedGpsCheck!==null)gpsCheckEnabled=savedGpsCheck==="true"}catch(e){}
+const state={
+  mode:"Attendance",facingMode:"user",zoom:1,showGrid:false,
+  stream:null,torchOn:false,cameraStarting:false,cameraSwitchBusy:false,cameraRequestId:0,gpsWatch:null,db:null,gpsCheckEnabled:gpsCheckEnabled,
+  gps:{lat:null,lng:null,acc:null,address:"Lahore, Pakistan",placeName:"Lahore",mapUrl:"",lastGeocodeAt:0,fakeAlert:false},
+  config:{company:"KHR Chemicals (Pvt) Ltd",staff:"",staffId:"",route:"",note:"",firebaseApiKey:"",driveEndpoint:""},
+  auth:null,
+  deviceStatus:"",
+  records:[]
+};
+const MAX_BACKUP_BYTES=20*1024*1024;
+const MAX_BACKUP_IMAGE_BYTES=15*1024*1024;
+const MAX_OFFLINE_GEOCODE_KEYS=30;
+const offlineMapMemoryCache=new Map();
+function isCloudCompatibleRecordId(id){return /^[A-Za-z0-9_-]{8,120}$/.test(String(id||"").trim())}
+function safeHttpUrl(value){
+  try{const u=new URL(String(value||""));return u.protocol==="https:"||u.protocol==="http:"?u.href:"#"}catch(e){return "#"}
+}
+function cleanLegacyOfflineMapCache(){
+  try{
+    const removeKeys=[];
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(k&&k.startsWith("khr_offline_map_"))removeKeys.push(k);
+    }
+    removeKeys.forEach(k=>localStorage.removeItem(k));
+  }catch(e){}
+}
+function saveOfflineGeocode(cacheKey,savedGeo){
+  try{
+    const idxKey="khr_offline_geocode_index_v2";
+    let list=[];try{list=JSON.parse(localStorage.getItem(idxKey)||"[]");if(!Array.isArray(list))list=[]}catch(e){list=[]}
+    list=list.filter(k=>k!==cacheKey);list.push(cacheKey);
+    while(list.length>MAX_OFFLINE_GEOCODE_KEYS){
+      const old=list.shift();if(old)try{localStorage.removeItem("khr_offline_geocode_v2_"+old)}catch(e){}
+    }
+    try{
+      localStorage.setItem("khr_offline_geocode_v2_"+cacheKey,JSON.stringify(savedGeo));
+      localStorage.setItem(idxKey,JSON.stringify(list));
+    }catch(quotaErr){
+      while(list.length>5){
+        const old=list.shift();if(old)try{localStorage.removeItem("khr_offline_geocode_v2_"+old)}catch(e){}
+      }
+      try{
+        localStorage.setItem("khr_offline_geocode_v2_"+cacheKey,JSON.stringify(savedGeo));
+        localStorage.setItem(idxKey,JSON.stringify(list));
+      }catch(e){}
+    }
+  }catch(e){}
+}
+function saveOfflineMapMemory(key,dataUrl){
+  if(!key||!dataUrl)return;
+  offlineMapMemoryCache.delete(key);offlineMapMemoryCache.set(key,dataUrl);
+  while(offlineMapMemoryCache.size>15)offlineMapMemoryCache.delete(offlineMapMemoryCache.keys().next().value);
+  try{
+    const cacheKey="khr_roadmap_cache_v2_"+String(key).replace(/[^0-9.,-]/g,"");
+    localStorage.setItem(cacheKey,dataUrl);
+    const indexKey="khr_roadmap_cache_index_v2";
+    let keys=[];try{keys=JSON.parse(localStorage.getItem(indexKey)||"[]");if(!Array.isArray(keys))keys=[]}catch(e){}
+    keys=keys.filter(k=>k!==cacheKey);keys.push(cacheKey);
+    while(keys.length>8){const stale=keys.shift();try{localStorage.removeItem(stale)}catch(e){}}
+    localStorage.setItem(indexKey,JSON.stringify(keys));
+  }catch(e){}
+}
+function loadOfflineMap(key){
+  if(!key)return "";
+  const memory=offlineMapMemoryCache.get(key);if(memory)return memory;
+  try{const value=localStorage.getItem("khr_roadmap_cache_v2_"+String(key).replace(/[^0-9.,-]/g,""))||"";if(value)saveOfflineMapMemory(key,value);return value}catch(e){return ""}
+}
+const $=id=>document.getElementById(id);
+function genRecordId(){
+  const uuid=globalThis.crypto?.randomUUID?.();
+  return uuid||`KHR-${Date.now()}-${Math.random().toString(36).slice(2,12).toUpperCase()}`;
+}
+function recordSortTime(r){
+  const candidates=[r?.createdAt,r?.iso,r?.capturedAt,`${r?.date||""} ${r?.time||""}`];
+  for(const value of candidates){
+    if(!value)continue;
+    const t=Date.parse(value);
+    if(Number.isFinite(t))return t;
+  }
+  const id=typeof r?.id==="number"?r.id:Number(String(r?.id||"").match(/^(\d{10,})/)?.[1]);
+  return Number.isFinite(id)?id:0;
+}
+const video=$("videoFeed"),canvas=$("previewCanvas"),toastBox=$("toastBox");
+// Native Android Gallery save result callback; ignored in ordinary browsers.
+window.onNativeGallerySaveResult=function(ok,message){
+  if(ok)toast("Photo was also saved to the device gallery.");
+  else toast("Record saved, but it could not be saved to the gallery: "+String(message||"Unknown error"));
+};
+let toastTimer;
+function toast(message){toastBox.textContent=message;toastBox.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastBox.classList.remove("show"),2800)}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function sha256Hex(value){
+  try{
+    if(!globalThis.crypto?.subtle||!globalThis.crypto?.subtle?.digest)return "";
+    const bytes=new TextEncoder().encode(String(value));
+    const digest=await crypto.subtle.digest("SHA-256",bytes);
+    return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+  }catch(e){return ""}
+}
+function updateV5SystemStatus(){
+  const net=$("v5NetworkStatus"),gps=$("v5GpsStatus"),bat=$("v5BatteryStatus"),store=$("v5StorageStatus");
+  if(!net)return;
+  net.textContent=navigator.onLine?"Online":"Offline";net.className=navigator.onLine?"v5-status-good":"v5-status-warn";
+  gps.textContent=state.gps.acc!=null?`±${Math.round(state.gps.acc)} m accuracy`:"No GPS fix";
+  gps.className=state.gps.acc!=null&&state.gps.acc<=30?"v5-status-good":"v5-status-warn";
+  store.textContent=`${state.records.length} saved`;
+  if(!navigator.getBattery){bat.textContent="Not supported";return}
+  navigator.getBattery().then(b=>{bat.textContent=`${Math.round(b.level*100)}%${b.charging?" · Charging":""}`;bat.className=b.level<.2?"v5-status-warn":"v5-status-good"}).catch(()=>{bat.textContent="Unavailable"});
+}
+
+function safeImageData(value){
+  if(typeof value!=="string")return "";
+  if(/^blob:[^\s"'<>]+$/i.test(value))return value;
+  if(value.length>11*1024*1024)return "";
+  const m=value.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=\s]+)$/i);
+  return m&&m[2].trim()?value:"";
+}
+function validImportedRecord(r){
+  if(!r||typeof r!=="object"||Array.isArray(r))return false;
+  if(!(typeof r.id==="number"&&Number.isFinite(r.id))&&!(typeof r.id==="string"&&r.id.length>0&&r.id.length<=120))return false;
+  if(typeof r.code!=="string"||!r.code.trim()||r.code.length>100||typeof r.image!=="string"||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=\s]+$/i.test(r.image))return false;
+  if(r.date!==undefined&&typeof r.date!=="string")return false;
+  if(r.time!==undefined&&typeof r.time!=="string")return false;
+  if(r.lat!==undefined&&r.lat!==null&&(!Number.isFinite(Number(r.lat))||Math.abs(Number(r.lat))>90))return false;
+  if(r.lng!==undefined&&r.lng!==null&&(!Number.isFinite(Number(r.lng))||Math.abs(Number(r.lng))>180))return false;
+  if(r.accuracy!==undefined&&r.accuracy!==null&&(!Number.isFinite(Number(r.accuracy))||Number(r.accuracy)<0))return false;
+  for(const k of ["mode","address","staff","staffId","company","note","sourceType"]){if(r[k]!==undefined&&typeof r[k]!=="string")return false;}
+  return true;
+}
+
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    if(!("indexedDB" in window))return reject(new Error("IndexedDB unavailable"));
+    const req=indexedDB.open(DB_NAME,2);
+    req.onupgradeneeded=e=>{
+      const db=e.target.result;
+      if(!db.objectStoreNames.contains(STORE_NAME)){
+        db.createObjectStore(STORE_NAME,{keyPath:"id"});
+      }
+    };
+    req.onsuccess=e=>resolve(e.target.result);
+    req.onerror=e=>reject(e.target.error);
+  });
+}
+function dataUrlToBlob(dataUrl){
+  const safe=safeImageData(dataUrl);if(!safe)throw new Error("Invalid image data");
+  const match=safe.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=\s]+)$/i);
+  const cleanB64=match[2].replace(/\s+/g,"");
+  if(!cleanB64)throw new Error("Invalid image data");
+  const binary=atob(cleanB64),bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  return new Blob([bytes],{type:`image/${match[1].toLowerCase()}`});
+}
+async function blobToDataUrl(blob){
+  if(!(blob instanceof Blob))throw new Error("Photo blob is unavailable");
+  return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||""));reader.onerror=()=>reject(reader.error||new Error("Photo read failed"));reader.readAsDataURL(blob)});
+}
+async function getRecordImageBlob(rec){
+  if(rec?.imageBlob instanceof Blob)return rec.imageBlob;
+  if(typeof rec?.image==="string"&&rec.image.startsWith("data:image/"))return dataUrlToBlob(rec.image);
+  if(typeof rec?.image==="string"&&rec.image.startsWith("blob:")){const response=await fetch(rec.image);if(!response.ok)throw new Error("Photo object URL expired");return await response.blob()}
+  throw new Error("Photo is unavailable on this device");
+}
+async function getRecordImageData(rec){
+  if(typeof rec?.image==="string"&&rec.image.startsWith("data:image/"))return safeImageData(rec.image);
+  return await blobToDataUrl(await getRecordImageBlob(rec));
+}
+const __khrRecordObjectUrls=new Set();
+function revokeKhrRecordObjectUrls(){for(const url of __khrRecordObjectUrls){try{URL.revokeObjectURL(url)}catch(e){}}__khrRecordObjectUrls.clear()}
+function ensureRecordImageSrc(rec){
+  if(!rec)return "";
+  const safe=safeImageData(rec.image);
+  if(safe)return safe;
+  if(rec.imageBlob instanceof Blob){
+    try{
+      const url=URL.createObjectURL(rec.imageBlob);
+      rec.image=url;
+      __khrRecordObjectUrls.add(url);
+      return url;
+    }catch(e){}
+  }
+  return "";
+}
+async function dbGetAll(){
+  if(!state.db)return [];
+  revokeKhrRecordObjectUrls();
+  const rows=await new Promise((resolve,reject)=>{
+    const tx=state.db.transaction(STORE_NAME,"readonly"),req=tx.objectStore(STORE_NAME).getAll();
+    req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error||new Error("Could not read local records"));
+  });
+  const out=[];
+  for(const raw of rows){
+    const rec={...raw};let blob=rec.imageBlob instanceof Blob?rec.imageBlob:null;
+    if(!blob&&typeof rec.image==="string"&&safeImageData(rec.image)){
+      try{blob=dataUrlToBlob(rec.image);rec.imageBlob=blob;delete rec.image;rec.migrationPending=false;rec.migrationError="";await dbPut(rec)}
+      catch(e){rec.migrationPending=true;rec.migrationError=String(e&&e.message||"IndexedDB image migration failed");cloudStatus("A legacy image could not be migrated locally; the original record is preserved. Free up storage and reopen the app.")}
+    }
+    if(blob){rec.imageBlob=blob;try{rec.image=URL.createObjectURL(blob);__khrRecordObjectUrls.add(rec.image)}catch(e){rec.image=""}}
+    else rec.image="";
+    out.push(rec);
+  }
+  return out.sort((a,b)=>recordSortTime(b)-recordSortTime(a));
+}
+async function dbPut(rec){
+  if(!state.db)throw new Error("IndexedDB unavailable");
+  const stored={...rec};
+  let blob=stored.imageBlob instanceof Blob?stored.imageBlob:null;
+  if(!blob&&typeof stored.image==="string"&&stored.image){blob=await getRecordImageBlob(stored)}
+  if(blob)stored.imageBlob=blob;
+  delete stored.image;
+  return new Promise((resolve,reject)=>{
+    let tx;try{tx=state.db.transaction(STORE_NAME,"readwrite");tx.objectStore(STORE_NAME).put(stored)}catch(err){reject(err);return}
+    tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||new Error("Local record save failed"));tx.onabort=()=>reject(tx.error||new Error("Local record save aborted"));
+  });
+}
+async function dbDelete(id){
+  return dbDeleteMany([id]);
+}
+async function dbDeleteMany(ids){
+  if(!state.db)return;
+  const uniqueIds=[...new Set((ids||[]).filter(id=>id!==undefined&&id!==null))];
+  if(!uniqueIds.length)return;
+  return new Promise((resolve,reject)=>{
+    let tx;
+    try{
+      tx=state.db.transaction(STORE_NAME,"readwrite");
+      const store=tx.objectStore(STORE_NAME);
+      uniqueIds.forEach(id=>store.delete(id));
+    }catch(err){reject(err);return}
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>reject(tx.error||new Error("IndexedDB batch delete failed"));
+    tx.onabort=()=>reject(tx.error||new Error("IndexedDB batch delete aborted"));
+  });
+}
+async function dbClear(){
+  if(!state.db)return;
+  return new Promise((resolve,reject)=>{
+    const tx=state.db.transaction(STORE_NAME,"readwrite");
+    tx.objectStore(STORE_NAME).clear();
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>reject(tx.error||new Error("IndexedDB clear failed"));
+    tx.onabort=()=>reject(tx.error||new Error("IndexedDB clear aborted"));
+  });
+}
+
+async function safeLoad(){
+  cleanLegacyOfflineMapCache();
+  try{state.config={...state.config,...JSON.parse(localStorage.getItem(CFG_KEY)||"{}")}}catch(e){}
+  state.config.firebaseApiKey=String(state.config.firebaseApiKey||FIREBASE_WEB_API_KEY).trim();try{localStorage.removeItem("khr_timemark_api_key_v30")}catch(e){}
+  $("cfgCompany").value=state.config.company;$("cfgStaff").value=state.config.staff;$("cfgStaffId").value=state.config.staffId;$("cfgRoute").value=state.config.route;$("cfgNote").value=state.config.note;
+  $("firebaseApiKey").value=state.config.firebaseApiKey;
+  state.config.driveEndpoint=String(state.config.driveEndpoint||DEFAULT_DRIVE_URL).trim();$("driveEndpoint").value=state.config.driveEndpoint;
+  try{$("adminEmail").value=localStorage.getItem("khr_timemark_admin_email_v1")||""}catch(e){}
+  try{
+    state.db=await openDB();
+    state.records=await dbGetAll();
+    const legacyRaw=localStorage.getItem(LEGACY_REC_KEY);
+    if(legacyRaw){
+      const old=JSON.parse(legacyRaw);
+      if(Array.isArray(old)&&old.length){
+        for(const r of old){await dbPut(r)}
+        state.records=await dbGetAll();
+      }
+      localStorage.removeItem(LEGACY_REC_KEY);
+    }
+  }catch(e){
+    try{const old=JSON.parse(localStorage.getItem(LEGACY_REC_KEY)||"[]");state.records=Array.isArray(old)?old:[]}catch(err){state.records=[]}
+  }
+  updateDashboard();renderRecords();updateLastThumb();
+}
+function saveConfig(){
+  state.config={...state.config,company:$("cfgCompany").value.trim()||"KHR Chemicals (Pvt) Ltd",staff:$("cfgStaff").value.trim(),staffId:$("cfgStaffId").value.trim(),route:$("cfgRoute").value.trim(),note:$("cfgNote").value.trim(),firebaseApiKey:$("firebaseApiKey").value.trim(),driveEndpoint:$("driveEndpoint").value.trim()};
+  const safeConfig={...state.config};
+  try{
+    localStorage.setItem(CFG_KEY,JSON.stringify(safeConfig));
+    localStorage.removeItem("khr_timemark_api_key_v30");
+    toast("Settings saved.");
+  }catch(e){toast("Could not save settings") }
+  updateStamp();updateDashboard();
+}
+async function refreshUI(){
+  updateDashboard();renderRecords();updateLastThumb();
+}
+
+const AUTH_KEY="khr_timemark_auth_v31";
+const DEFAULT_DRIVE_URL="https://script.google.com/macros/s/AKfycbwiL2JVI1V5WSO1Jasa_O_GiZDkTSB3HgShCcTu2j83SkEy4wv2Ia7GdESM0Md7XW1jsg/exec";
+const FIREBASE_PROJECT_ID="khr-gps-timemark-camera-35807";
+const FIREBASE_WEB_API_KEY="AIzaSyACPXb8nKe1o8s2NyeAA7DpumSEy9PPDRI";
+function getDriveUrl(){return String(state.config.driveEndpoint||DEFAULT_DRIVE_URL).trim();}
+
+function cloudStatus(msg){$("cloudStatus").textContent=msg}
+function adminStatus(msg){$("adminStatus").textContent=msg}
+function apiKey(){return String(state.config.firebaseApiKey||$("firebaseApiKey").value||FIREBASE_WEB_API_KEY).trim()}
+const STAFF_AUTH_KEY=AUTH_KEY+"_staff";
+const ADMIN_AUTH_KEY=AUTH_KEY+"_admin";
+function authSave(){
+  try{
+    if(!state.auth){localStorage.removeItem(AUTH_KEY);localStorage.removeItem(STAFF_AUTH_KEY);sessionStorage.removeItem(ADMIN_AUTH_KEY);window.__khrAdminSessionPresent=false;return;}
+    if(state.auth.role==="admin"){
+      sessionStorage.setItem(ADMIN_AUTH_KEY,JSON.stringify(state.auth));
+      localStorage.removeItem(ADMIN_AUTH_KEY);localStorage.removeItem(AUTH_KEY);localStorage.removeItem(STAFF_AUTH_KEY);
+      window.__khrAdminSessionPresent=true;
+    }else{
+      localStorage.setItem(STAFF_AUTH_KEY,JSON.stringify(state.auth));
+      localStorage.setItem(AUTH_KEY,JSON.stringify(state.auth));
+      sessionStorage.removeItem(ADMIN_AUTH_KEY);localStorage.removeItem(ADMIN_AUTH_KEY);
+      window.__khrAdminSessionPresent=false;
+    }
+  }catch(e){cloudStatus("Session storage is unavailable. Please keep this tab open and re-authenticate if needed.")}
+}
+function authLoad(){
+  try{
+    const staff=JSON.parse(localStorage.getItem(STAFF_AUTH_KEY)||"null")||JSON.parse(localStorage.getItem(AUTH_KEY)||"null");
+    const admin=JSON.parse(sessionStorage.getItem(ADMIN_AUTH_KEY)||"null");
+    localStorage.removeItem(ADMIN_AUTH_KEY);
+    if(admin&&admin.role==="admin"){
+      state.auth=admin;window.__khrAdminSessionPresent=true;
+      localStorage.removeItem(AUTH_KEY);localStorage.removeItem(STAFF_AUTH_KEY);
+    }else{
+      state.auth=staff&&staff.role==="staff"?staff:null;
+      window.__khrAdminSessionPresent=false;
+      if(state.auth){localStorage.setItem(AUTH_KEY,JSON.stringify(state.auth));localStorage.setItem(STAFF_AUTH_KEY,JSON.stringify(state.auth));}
+    }
+  }catch(e){state.auth=null;window.__khrAdminSessionPresent=false;}
+}
+async function firebaseRequest(url,body){
+  const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.error?.message||"Firebase request failed");
+  return data;
+}
+async function firebaseSignIn(email,password){
+  const key=apiKey();if(!key)throw new Error("Save the Firebase API Key first");
+  const data=await firebaseRequest("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+encodeURIComponent(key),{email,password,returnSecureToken:true});
+  return {uid:data.localId,idToken:data.idToken,refreshToken:data.refreshToken,expiresAt:Date.now()+Number(data.expiresIn||3600)*1000,role:"admin",email:data.email||email};
+}
+async function firebaseAnonymous(){
+  const key=apiKey();if(!key)throw new Error("Save the Firebase API Key first");
+  const data=await firebaseRequest("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+encodeURIComponent(key),{returnSecureToken:true});
+  state.auth={uid:data.localId,idToken:data.idToken,refreshToken:data.refreshToken,expiresAt:Date.now()+Number(data.expiresIn||3600)*1000,role:"staff"};authSave();return data;
+}
+let tokenRefreshPromise=null;
+async function ensureToken(){
+  if(!state.auth)throw new Error("Connect the device or log in as Admin first");
+  if(state.auth.idToken&&state.auth.expiresAt>Date.now()+60000)return state.auth.idToken;
+  if(tokenRefreshPromise)return tokenRefreshPromise;
+  const authAtStart=state.auth;
+  if(!authAtStart.refreshToken){
+    const prompt="Your session has expired. Please sign in again or reconnect this device.";
+    cloudStatus(prompt);
+    throw new Error(prompt);
+  }
+  tokenRefreshPromise=(async()=>{
+    const key=apiKey();
+    if(!key)throw new Error("Firebase API Key is missing. Please check Cloud Settings and reconnect.");
+    const res=await fetch("https://securetoken.googleapis.com/v1/token?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(authAtStart.refreshToken)});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(data.error?.message||"Token refresh failed");
+    if(!data.id_token||!data.user_id)throw new Error("Firebase returned an incomplete refreshed token. Please log in again.");
+    if(state.auth!==authAtStart)throw new Error("The active account changed during token refresh. Please retry.");
+    authAtStart.idToken=data.id_token;authAtStart.refreshToken=data.refresh_token||authAtStart.refreshToken;
+    authAtStart.expiresAt=Date.now()+Number(data.expires_in||3600)*1000;
+    authAtStart.uid=data.user_id||authAtStart.uid;authSave();return authAtStart.idToken;
+  })();
+  try{return await tokenRefreshPromise}
+  catch(error){
+    const message=String(error&&error.message||"");
+    const expired=/invalid|expired|token|refresh/i.test(message);
+    const prompt=expired
+      ? "Your session has expired or is invalid. Please sign in again or reconnect this device."
+      : "The authentication token could not be refreshed. Check your internet connection; if the issue persists, sign in or reconnect again.";
+    cloudStatus(prompt);
+    throw new Error(prompt);
+  }
+  finally{tokenRefreshPromise=null}
+}
+async function firestoreDeviceRegister(){
+  if(!state.auth||state.auth.role!=="staff")throw new Error("Staff device login required");
+  const token=await ensureToken();
+  const staffName=String(state.config.staff||$("cfgStaff").value||"").trim();
+  const staffId=String(state.config.staffId||$("cfgStaffId").value||"").trim();
+  if(staffName.length<2)throw new Error("Enter a valid Staff Name in Settings before registering.");
+  if(!staffId)throw new Error("Enter Staff ID in Settings before registering.");
+  const result=await postDrive({action:"register_device",idToken:token,staffName,staffId,deviceName:navigator.userAgent.slice(0,120)});
+  const status=String(result.status||"pending").toLowerCase();
+  state.deviceStatus=status;
+  cloudStatus(status==="approved"?"This device is already approved. Starting pending sync.":"Device registered. Admin approval is required.");
+  if(status==="approved")retryPendingUploads();
+  return status;
+}
+async function firestoreDeviceStatus(){
+  if(!state.auth||state.auth.role!=="staff")throw new Error("Staff device login required");
+  const token=await ensureToken();
+  const result=await postDrive({action:"check_device",idToken:token});
+  const status=String(result.status||"pending").toLowerCase();
+  state.deviceStatus=status;
+  return {status,staffName:result.staffName||"",staffId:result.staffId||""};
+}
+async function ensureDeviceApproved(){
+  if(!state.auth || state.auth.role!=="staff") throw new Error("Staff device login required");
+  const device=await firestoreDeviceStatus();
+  const status=String(device.status||"pending").toLowerCase();
+  if(status==="rejected") throw new Error("Device rejected by admin");
+  if(status!=="approved") throw new Error("Device approval pending");
+  return device;
+}
+function isPermanentSyncError(message){
+  const m=String(message||"");
+  return /exceeds the 7 MB limit|Unsupported image format|Image format not allowed|Image signature does not match|Record ID contains invalid|Invalid record\.id|already in use or belongs to another account|Device rejected by admin|Photo is in Google Drive Trash|outside the configured KHR records folder|Request is too large|Invalid Base64 image|incompatible schema|legacy schema|Access denied for this photo|Photo is unavailable on this device|Photo blob is unavailable|Photo object URL expired|Photo read failed/i.test(m);
+}
+function scheduleNextRetry(rec,permanent){
+  if(permanent){rec.nextRetryAt=null;return;}
+  const attempts=Math.max(1,Number(rec.syncAttempts||0)+1);
+  rec.syncAttempts=attempts;
+  const delaysMs=[60000,120000,300000,900000,1800000];
+  rec.nextRetryAt=Date.now()+delaysMs[Math.min(attempts-1,delaysMs.length-1)];
+}
+const NON_RETRYABLE_STATUSES=new Set(["firestore_cleanup_pending","local_cleanup_pending","repair_needed","failed_permanent"]);
+async function postDrive(payload,options={}){
+  const endpoint=getDriveUrl();
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint))throw new Error("Invalid Apps Script URL. Use a valid https://script.google.com/macros/s/.../exec URL.");
+  const fetchOptions={method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload),redirect:"follow"};
+  if(options&&options.signal)fetchOptions.signal=options.signal;
+  const res=await fetch(endpoint,fetchOptions);
+  const rawText=await res.text().catch(()=>"");
+  let data=null;
+  if(rawText){
+    try{data=JSON.parse(rawText)}catch(ignore){data=null}
+  }
+  if(!res.ok||!data){
+    const looksHtml=/^\s*(<!doctype|<html)/i.test(rawText);
+    if(looksHtml)throw new Error("Server returned an HTML/redirect page instead of JSON. Check Apps Script Web App deployment access settings.");
+    throw new Error("Could not read the server response; an Apps Script redirect/CORS restriction may be involved.");
+  }
+  if(data.partialFailure===true)return data;
+  if(!data.success)throw new Error(data.message||"Drive request failed");
+  return data;
+}
+const syncingRecordIds=new Set();
+let syncQueueRunning=false;
+async function syncRecordToDrive(rec,approvalChecked=false,deferUI=false){
+  if(!rec||(!rec.image&&!rec.imageBlob)||rec.driveUploaded||rec.driveDeleted||syncingRecordIds.has(String(rec.id)))return;
+  if(rec.syncStatus==="firestore_cleanup_pending"||rec.syncStatus==="local_cleanup_pending"||rec.syncStatus==="repair_needed")return;
+  if(!isCloudCompatibleRecordId(rec.id)){
+    rec.syncStatus="failed_permanent";rec.syncError="Legacy Record ID format cannot be uploaded to cloud (must be 8–120 alphanumeric, _ or - characters).";
+    rec.nextRetryAt=null;try{await dbPut(rec)}catch(e){}
+    if(!deferUI)await refreshUI();
+    return;
+  }
+  syncingRecordIds.add(String(rec.id));
+  try{
+    if(navigator.onLine===false)throw new Error("Internet unavailable; photo is saved on the phone");
+    const imageData=await getRecordImageData(rec);
+    if(state.auth?.role==="staff"&&!approvalChecked&&state.deviceStatus!=="approved"){
+      await ensureDeviceApproved();
+    }
+    const token=await ensureToken();
+    const result=await postDrive({action:"upload",idToken:token,imageData,record:{id:String(rec.id),code:String(rec.code||""),mode:rec.mode,staffName:rec.staff,staffId:rec.staffId,company:rec.company,gps:rec.address,address:rec.address,note:rec.note||"",latitude:rec.lat,longitude:rec.lng,accuracy:rec.accuracy,capturedAt:rec.iso,timestamp:rec.iso}});
+    if(!result.fileId&&!result.driveFileId)throw new Error("Server reported success but did not return a Drive File ID; verification is required");
+    if(state.auth?.role==="staff")state.deviceStatus="approved";
+    rec.driveUploaded=true;rec.driveFileId=result.fileId||result.driveFileId||"";rec.driveUrl=result.driveUrl||"";rec.cloudRecordId=result.recordId||String(rec.id);rec.firestoreSaved=!!result.firestoreSaved;rec.serverUploadedAt=result.uploadedAt||"";rec.serverIntegrityAlgorithm=result.integrityAlgorithm||"";rec.serverIntegrityHash=result.integrityHmacSha256||"";rec.serverImageHash=result.imageSha256||"";rec.syncStatus=result.firestoreSaved?"synced":"drive_only";rec.syncError=result.firestoreSaved?"":(result.firestoreMessage||"Firestore record was not verified");rec.syncAttempts=0;rec.nextRetryAt=null;
+    await dbPut(rec);if(!deferUI)await refreshUI();
+    cloudStatus(result.firestoreSaved?"Photo saved to both Drive and Firestore.":"Photo saved to Drive; Firestore record verification is pending.");
+  }catch(err){
+    const msg=err?.message||String(err);
+    if(/Device approval pending/i.test(msg))state.deviceStatus="pending";
+    if(/Device rejected by admin/i.test(msg))state.deviceStatus="rejected";
+    const permanent=isPermanentSyncError(msg);
+    rec.syncStatus=permanent?"failed_permanent":"pending";rec.syncError=msg;
+    scheduleNextRetry(rec,permanent);
+    try{await dbPut(rec)}catch(e){};
+    if(!/Device approval pending|Device rejected by admin/i.test(msg))cloudStatus("Sync is not complete; photo is saved on the phone. "+msg);
+  }finally{syncingRecordIds.delete(String(rec.id))}
+}
+async function retryFirestoreForRecord(rec){
+  if(!rec||rec.driveDeleted||rec.syncStatus==="firestore_cleanup_pending"||rec.syncStatus==="local_cleanup_pending"||rec.syncStatus==="repair_needed")return false;
+  try{
+    if(!rec.driveFileId)throw new Error("Drive File ID is missing; cannot retry Firestore.");
+    const token=await ensureToken();
+    const out=await postDrive({action:"retry_firestore",idToken:token,fileId:rec.driveFileId});
+    if(!out.firestoreSaved)throw new Error(out.message||"Firestore save pending");
+    rec.firestoreSaved=true;rec.syncStatus="synced";rec.syncError="";rec.syncAttempts=0;rec.nextRetryAt=null;
+    rec.cloudRecordId=out.recordId||rec.cloudRecordId;rec.serverUploadedAt=out.uploadedAt||rec.serverUploadedAt;
+    await dbPut(rec);cloudStatus("Drive-only record is now also saved in Firestore.");
+    return true;
+  }catch(e){
+    const msg=e?.message||String(e);
+    if(/Device approval pending/i.test(msg))state.deviceStatus="pending";
+    if(/Device rejected by admin/i.test(msg))state.deviceStatus="rejected";
+    const permanent=isPermanentSyncError(msg)||/Drive File ID is missing|Drive File ID is required/i.test(msg);
+    rec.syncStatus=permanent?"failed_permanent":"drive_only";rec.syncError=msg;
+    scheduleNextRetry(rec,permanent);
+    try{await dbPut(rec)}catch(ignore){rec.syncError+=" | Local status could not be saved"}
+    cloudStatus("Drive photo is saved; Firestore retry failed: "+rec.syncError);
+    return false;
+  }
+}
+async function retryPendingUploads(ignoreBackoff=false){
+  if(!state.auth){try{authLoad()}catch(e){}}
+  if(syncQueueRunning||!state.auth)return;
+  if(navigator.onLine===false){cloudStatus("Internet is offline. Photos are saved on the phone and will sync when online.");return}
+  syncQueueRunning=true;
+  try{
+    if(state.auth.role==="staff")await ensureDeviceApproved();
+    const now=Date.now();
+    const pending=state.records.filter(r=>{
+      if(!(r.image||r.imageBlob)||r.driveDeleted)return false;
+      if(NON_RETRYABLE_STATUSES.has(r.syncStatus))return false;
+      if(!ignoreBackoff&&r.nextRetryAt&&Number(r.nextRetryAt)>now)return false;
+      return !r.driveUploaded||(r.driveUploaded&&!r.firestoreSaved);
+    });
+    if(!pending.length){return}
+    cloudStatus("Syncing pending photos: "+pending.length);
+    for(let i=0;i<pending.length;i++){
+      const rec=pending[i];
+      if(rec.driveUploaded&&!rec.firestoreSaved)await retryFirestoreForRecord(rec);
+      else await syncRecordToDrive(rec,true,true);
+      if(state.auth?.role==="staff"&&(state.deviceStatus==="pending"||state.deviceStatus==="rejected")){
+        cloudStatus(state.deviceStatus==="rejected"?"Sync stopped: device rejected by admin.":"Sync paused: device approval is pending.");
+        break;
+      }
+    }
+    await refreshUI();
+  }catch(err){
+    if(err.message!=="Device approval pending"&&err.message!=="Device rejected by admin")cloudStatus("Sync failed: "+err.message);
+  }finally{syncQueueRunning=false}
+}
+async function adminAction(action,extra={}){
+  if(!state.auth||state.auth.role!=="admin")throw new Error("Admin login required");
+  const token=await ensureToken();
+  const refreshExtra=(action==="list_drive"||action==="list_devices")&&extra.forceRefresh===undefined
+    ?{...extra,forceRefresh:true}:extra;
+  return postDrive({action,idToken:token,...refreshExtra});
+}
+function showPartialDeleteWarning(message){
+  const warning=message||"⚠️ Partial deletion: The Drive file was moved to Trash, but the Firestore record remains. The local record was kept; retry Firestore cleanup later.";
+  cloudStatus(warning);
+  toast(warning);
+}
+function formatPakistanDateTime(value){
+  if(!value)return "-";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return String(value);
+  return new Intl.DateTimeFormat("en-PK",{timeZone:"Asia/Karachi",year:"numeric",month:"short",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(date);
+}
+function renderAdminResults(data,type){
+  const box=$("adminResults");
+  if(type==="devices"){
+    const incomingDevices=Array.isArray(data.devices)?data.devices:[];
+    const items=data.appendDevices
+      ? [...(window.__khrAdminAllDevices||[]), ...incomingDevices]
+      : incomingDevices.slice();
+    window.__khrAdminAllDevices=items;
+    window.__khrAdminDevicesNextPageToken=data.nextPageToken||"";
+    box.innerHTML=(items.length?items.map(d=>`<div class="record-card"><div class="record-body"><strong>${escapeHTML(d.staffName||"Unknown name")}</strong><div>ID: ${escapeHTML(d.staffId||"-")}</div><div>UID: ${escapeHTML(d.uid||"-")}</div><div>Device: ${escapeHTML(d.deviceName||"-")}</div><div>Created: ${escapeHTML(formatPakistanDateTime(d.createdAt))}</div><div>Status: <b>${escapeHTML(d.status||"pending")}</b></div><div class="btn-row"><button type="button" class="btn primary" data-approve="${escapeHTML(d.uid)}">Approve</button><button type="button" class="btn danger" data-reject="${escapeHTML(d.uid)}">Reject</button></div></div></div>`).join(""):`No device records found.`)+
+      (data.nextPageToken?`<div class="small-note" style="margin:12px 0">More devices are available. Load the next page.</div><button type="button" class="btn info" id="btnLoadMoreDevices">Load More Devices</button>`:`<div class="small-note" style="margin:12px 0">All available devices are displayed (${items.length}).</div>`);
+    const moreDevices=$("btnLoadMoreDevices");
+    if(moreDevices)moreDevices.addEventListener("click",async()=>{
+      moreDevices.disabled=true;moreDevices.textContent="Loading…";
+      try{
+        const next=await adminAction("list_devices",{pageToken:window.__khrAdminDevicesNextPageToken,forceRefresh:true});
+        renderAdminResults({devices:next.devices||[],appendDevices:true,nextPageToken:next.nextPageToken||""},"devices");
+      }catch(e){
+        toast("Could not load more devices: "+e.message);
+        moreDevices.disabled=false;moreDevices.textContent="Load More Devices";
+      }
+    });
+    box.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",()=>{if(confirm(`Approve device UID ${b.dataset.approve}?`))changeDevice(b.dataset.approve,"approved")}));
+    box.querySelectorAll("[data-reject]").forEach(b=>b.addEventListener("click",()=>{if(confirm(`Reject device UID ${b.dataset.reject}?`))changeDevice(b.dataset.reject,"rejected")}));
+  }else{
+    const incomingPhotos=Array.isArray(data.photos)?data.photos:[];
+    const items=data.appendPhotos
+      ? [...(window.__khrDriveAllPhotos||[]), ...incomingPhotos]
+      : incomingPhotos.slice();
+    window.__khrDriveAllPhotos=items;
+    window.__khrDriveNextPageToken=data.nextPageToken||"";
+    box.innerHTML=(items.length?items.map(p=>`<div class="record-card"><div class="record-body"><strong>${escapeHTML(p.fileName)}</strong><div>Staff: ${escapeHTML(p.staffName||"-")} | ID: ${escapeHTML(p.staffId||"-")}</div><div>Type: ${escapeHTML(p.category||p.folder||"-")}</div><div>Time: ${escapeHTML(formatPakistanDateTime(p.capturedAt||p.createdAt))}</div><div>Address: ${escapeHTML(p.address||"-")}</div><div>Note: ${escapeHTML(p.note||"-")}</div><a class="btn info" href="${escapeHTML(safeHttpUrl(p.driveUrl))}" target="_blank" rel="noopener noreferrer">Open in Google Drive</a> <button type="button" class="btn danger" data-cloud-delete="${escapeHTML(p.fileId)}" data-record-id="${escapeHTML(p.recordId||"")}">Delete from Drive</button></div></div>`).join(""):`No photos found in Drive.`)+
+      (data.nextPageToken?`<div class="small-note" style="margin:12px 0">More photos are available. Load the next page.</div><button type="button" class="btn info" id="btnLoadMoreDrive">Load More Photos</button>`:`<div class="small-note" style="margin:12px 0">All available photos are displayed.</div>`);
+    const more=$("btnLoadMoreDrive");if(more)more.addEventListener("click",async()=>{more.disabled=true;more.textContent="Loading...";try{const next=await adminAction("list_drive",{pageToken:window.__khrDriveNextPageToken,pageSize:50});const combined={photos:next.photos||[],appendPhotos:true,nextPageToken:next.nextPageToken||""};renderAdminResults(combined,"photos")}catch(e){toast("Could not load next page: "+e.message);more.disabled=false;more.textContent="Load More Photos"}});
+    box.querySelectorAll("[data-cloud-delete]").forEach(b=>b.addEventListener("click",async()=>{
+      if(!confirm("Try deleting this photo from Google Drive Trash and Firestore?"))return;
+      b.disabled=true;
+      try{
+        const out=await adminAction("delete_drive",{fileId:b.dataset.cloudDelete,recordId:b.dataset.recordId||""});
+        if(out.partialFailure){
+          if(out.driveDeleted){
+            b.dataset.partialDelete="true";
+            b.textContent="Firestore cleanup pending";
+            b.disabled=true;
+          }else{
+            b.disabled=false;
+            b.textContent="Retry Drive delete";
+          }
+          showPartialDeleteWarning(out.message);
+        }else{
+          toast(out.message||"Cloud record deleted");
+        }
+        if(out.success||out.driveDeleted){
+          const current=Array.isArray(window.__khrDriveAllPhotos)?window.__khrDriveAllPhotos:[];
+          window.__khrDriveAllPhotos=current.filter(photo=>String(photo.fileId)!==String(b.dataset.cloudDelete));
+          const card=b.closest(".record-card");if(card)card.remove();
+          if(!box.querySelector("[data-cloud-delete]"))box.insertAdjacentHTML("afterbegin",'<div class="small-note">No remaining photos on this page.</div>');
+        }
+      }catch(e){toast("Cloud delete failed: "+e.message)}
+      finally{if(b.isConnected&&!b.dataset.partialDelete)b.disabled=false}
+    }));
+  }
+}
+async function changeDevice(uid,status){
+  try{const data=await adminAction("set_device",{uid,status});toast(data.message||"Device status updated");const list=await adminAction("list_devices",{forceRefresh:true});renderAdminResults(list,"devices")}catch(e){toast("Device was not updated: "+e.message)}
+}
+$("btnCloudSave").addEventListener("click",()=>{
+  const enteredKey=String($("firebaseApiKey").value||"").trim();
+  const enteredUrl=String($("driveEndpoint").value||"").trim();
+  if(!enteredKey){cloudStatus("Enter the Firebase Web API Key.");toast("Firebase API Key is required");return;}
+  if(!/^AIza[0-9A-Za-z_-]{20,}$/.test(enteredKey)){cloudStatus("Firebase API Key format is not valid.");toast("Check the Firebase API Key");return;}
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(enteredUrl)){cloudStatus("Enter a valid Google Apps Script Web App URL ending in /exec.");toast("Invalid Apps Script URL");return;}
+  try{
+    state.config.firebaseApiKey=enteredKey;
+    state.config.driveEndpoint=enteredUrl;
+    const safeConfig={...state.config};
+    localStorage.setItem(CFG_KEY,JSON.stringify(safeConfig));
+    const email=String($("adminEmail").value||"").trim();
+    if(email)localStorage.setItem("khr_timemark_admin_email_v1",email);else localStorage.removeItem("khr_timemark_admin_email_v1");
+    cloudStatus("Cloud settings saved on this device.");
+    toast("Cloud settings saved");
+  }catch(e){
+    cloudStatus("Could not save settings: "+e.message);
+    toast("Could not save settings");
+  }
+});
+$("adminEmail").addEventListener("change",()=>{
+  try{const email=String($("adminEmail").value||"").trim();if(email)localStorage.setItem("khr_timemark_admin_email_v1",email);else localStorage.removeItem("khr_timemark_admin_email_v1")}catch(e){}
+});
+$("btnDeviceConnect").addEventListener("click",async()=>{
+  try{
+    if(!apiKey())throw new Error("Save the Firebase API Key first");
+    if(window.__khrAdminSessionPresent || state.auth?.role==="admin"){
+      throw new Error("An Admin session is present or needs re-authentication. Please use Admin Login or explicitly Log Out before registering this device as Staff. Admin credentials were preserved.");
+    }
+    if(!String(state.config.staff||$("cfgStaff").value||"").trim())throw new Error("Please enter Staff Name in Settings before registering this device.");
+    if(!String(state.config.staffId||$("cfgStaffId").value||"").trim())throw new Error("Please enter Staff ID in Settings before registering this device.");
+    if(state.auth?.role!=="staff"){
+      const savedStaff=(()=>{try{return JSON.parse(localStorage.getItem(STAFF_AUTH_KEY)||"null")}catch(e){return null}})();
+      if(savedStaff&&savedStaff.role==="staff"&&(savedStaff.refreshToken||!savedStaff.expiresAt||savedStaff.expiresAt>Date.now())){
+        state.auth=savedStaff;authSave();
+      }else{
+        await firebaseAnonymous();
+      }
+    }
+    await firestoreDeviceRegister();adminStatus("Current UID: "+state.auth.uid);
+  }catch(e){cloudStatus("Connection failed: "+e.message)}
+});
+$("btnCheckApproval").addEventListener("click",async()=>{
+  try{
+    if(!state.auth)throw new Error("Register the device or log in as Admin first");
+    if(state.auth.role==="staff"){
+      const d=await firestoreDeviceStatus();
+      cloudStatus("Current device status: "+d.status);
+      if(d.status==="approved"){
+        if(state.gps.lat!=null&&state.gps.lng!=null)resolvePlace(state.gps.lat,state.gps.lng,true);
+        await retryPendingUploads(true);
+      }
+      else if(d.status==="rejected")throw new Error("Admin rejected the device");
+    }else await retryPendingUploads(true);
+  }catch(e){cloudStatus("Could not check approval / sync: "+e.message)}
+});
+$("btnAdminLogin").addEventListener("click",async()=>{
+  try{
+    const email=$("adminEmail").value.trim(),password=$("adminPassword").value;
+    if(!email||!password)throw new Error("Enter email and password");
+    const pendingAdminAuth=await firebaseSignIn(email,password);
+    const check=await postDrive({action:"admin_check",idToken:pendingAdminAuth.idToken});
+    state.auth=pendingAdminAuth;state.auth.role="admin";state.deviceStatus="approved";window.__khrAdminSessionPresent=true;authSave();
+    $("adminPassword").value="";
+    adminStatus("Admin login successful: "+email+(check.emailUnverified?" (warning: email is unverified)":""));
+    cloudStatus("Admin connection is active.");
+  }catch(e){
+    adminStatus("Login failed: "+e.message);
+  }
+});
+$("btnCloudLogout").addEventListener("click",()=>{
+  const endedRole=state.auth?.role;
+  if(endedRole==="admin" || window.__khrAdminSessionPresent || !!sessionStorage.getItem(ADMIN_AUTH_KEY)){
+    sessionStorage.removeItem(ADMIN_AUTH_KEY);localStorage.removeItem(ADMIN_AUTH_KEY);
+    localStorage.removeItem(AUTH_KEY);
+    window.__khrAdminSessionPresent=false;
+    state.auth=null;
+    state.deviceStatus="";
+    const hasSavedStaff=(()=>{try{const s=JSON.parse(localStorage.getItem(STAFF_AUTH_KEY)||"null");return !!(s&&s.role==="staff"&&(s.refreshToken||!s.expiresAt||s.expiresAt>Date.now()))}catch(e){return false}})();
+    adminStatus("Admin logged out. Staff session was not restored automatically.");
+    cloudStatus(hasSavedStaff?"Logged out. Press Register / Connect Device to explicitly reconnect your saved staff device.":"Admin session ended; no active cloud session.");
+  }else{
+    localStorage.removeItem(STAFF_AUTH_KEY);localStorage.removeItem(AUTH_KEY);state.auth=null;state.deviceStatus="";
+    adminStatus("Staff device logged out.");cloudStatus("Staff cloud session ended.");
+  }
+});
+$("btnLoadDevices").addEventListener("click",async()=>{try{const d=await adminAction("list_devices",{forceRefresh:true});renderAdminResults(d,"devices")}catch(e){$("adminResults").textContent="Could not load devices: "+e.message}});
+$("btnLoadDrive").addEventListener("click",async()=>{try{const d=await adminAction("list_drive",{forceRefresh:true});renderAdminResults(d,"photos")}catch(e){$("adminResults").textContent="Could not load Drive photos: "+e.message}});
+
+document.querySelectorAll("[data-tilt]").forEach(card=>{
+  card.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});
+  card.addEventListener("pointerleave",()=>card.style.transform="");
+});
+function goView(id){
+  document.body.classList.toggle("camera-view-active",id==="view-camera");
+  if(id!=="view-camera")stopCamera();
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
+  if(id==="view-camera")startCamera();if(id==="view-history")renderRecords();if(id==="view-dashboard")updateDashboard();
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>goView(b.dataset.view)));
+$("btnGoCamera").addEventListener("click",()=>goView("view-camera"));
+$("btnOpenSettings").addEventListener("click",()=>goView("view-setup"));
+$("lastThumbBox").addEventListener("click",()=>goView("view-history"));
+
+let geocodeBusy=false,geocodeRequestSeq=0,geocodePending=null,geocodeActiveKey="";
+const geocodeCache=new Map();
+const GEOCODE_CACHE_TTL=24*60*60*1000;
+function getMapUrlCandidates(lat,lng){
+  // Always build the preview from the exact current GPS coordinates.
+  // Prefer the standard OpenStreetMap static-map endpoint; keep a second
+  // independent renderer as fallback if the first host is unavailable.
+  const point=`${Number(lat).toFixed(6)},${Number(lng).toFixed(6)}`;
+  const center=`center=${encodeURIComponent(point)}`;
+  const marker=`markers=${encodeURIComponent(point+",ol-marker")}`;
+  const primary=`https://staticmap.openstreetmap.de/staticmap.php?${center}&zoom=17&size=640x440&maptype=mapnik&${marker}`;
+  const backup=`https://haukauntrie.de/online/api/staticmaps/staticmap.php?${center}&zoom=17&size=640x440&maptype=mapnik&nocopy=0&${marker}`;
+  return [primary,backup];
+}
+function buildMapUrl(lat,lng){return getMapUrlCandidates(lat,lng)[0]}
+async function resolvePlace(lat,lng,force=false){
+  lat=Number(lat);lng=Number(lng);
+  if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180||(lat===0&&lng===0))return;
+  const cacheKey=`${lat.toFixed(4)},${lng.toFixed(4)}`;
+  let cached=geocodeCache.get(cacheKey);
+  if(!cached){
+    try{
+      const saved=JSON.parse(localStorage.getItem("khr_offline_geocode_v2_"+cacheKey)||"null");
+      if(saved&&saved.address)cached=saved;
+    }catch(e){}
+  }
+  if(cached&&Date.now()-Number(cached.time||0)<GEOCODE_CACHE_TTL){
+    state.gps.placeName=cached.placeName||"GPS Location";
+    state.gps.address=cached.address||`${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+    state.gps.fullAddress=cached.fullAddress||state.gps.address;
+    state.gps.mapUrl=buildMapUrl(lat,lng);updateStamp();updateDashboard();
+    if(navigator.onLine===false)return;
+    if(!force)return;
+  }else if(cached&&navigator.onLine===false){
+    state.gps.placeName=cached.placeName||"GPS Location";state.gps.address=cached.address;
+    state.gps.fullAddress=cached.fullAddress||cached.address;state.gps.mapUrl=buildMapUrl(lat,lng);
+    updateStamp();updateDashboard();return;
+  }
+  if(navigator.onLine===false){
+    state.gps.placeName=state.config.route||"GPS Location";
+    state.gps.address=`${lat.toFixed(5)}, ${lng.toFixed(5)}`;state.gps.fullAddress=state.gps.address;
+    state.gps.mapUrl=buildMapUrl(lat,lng);updateStamp();updateDashboard();return;
+  }
+  if(geocodeBusy){
+    if(cacheKey!==geocodeActiveKey)geocodePending={lat,lng,force:!!(force||(geocodePending&&geocodePending.force))};
+    return;
+  }
+  if(!force&&Date.now()-Number(state.gps.lastGeocodeAt||0)<60000){
+    state.gps.mapUrl=buildMapUrl(lat,lng);updateStamp();updateDashboard();return;
+  }
+  const requestSeq=++geocodeRequestSeq;
+  geocodeBusy=true;geocodeActiveKey=cacheKey;state.gps.lastGeocodeAt=Date.now();
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+  let resolved=null,lastError=null;
+  const normalizeAddress=(a,displayName="")=>{
+    a=a||{};
+    // Prefer a named residential scheme/estate/suburb over a broad neighbouring
+    // village or neighbourhood label returned by reverse geocoders.
+    const locality=a.housing_estate||a.residential||a.suburb||a.neighbourhood||a.quarter||a.city_district||a.village||a.hamlet||a.town||a.city||a.county||"GPS Location";
+    const city=a.city||a.town||a.municipality||a.city_district||a.county||a.state_district||"";
+    const province=a.state||a.province||"";
+    const country=a.country||"Pakistan";
+    const road=a.road||a.pedestrian||a.footway||a.path||"";
+    const house=a.house_number||"";
+    const street=[house,road].filter(Boolean).join(" ");
+    const placeName=[locality,city,province,country].filter((v,i,x)=>v&&x.indexOf(v)===i).join(", ")||locality;
+    // Build the visible address from prioritized structured fields first;
+    // raw display_name can contain a misleading broad locality.
+    const structured=[street,locality,city,province,a.postcode,country].filter((v,i,x)=>v&&x.indexOf(v)===i).join(", ");
+    const bestAddress=structured||String(displayName||placeName);
+    return {placeName,address:bestAddress,fullAddress:bestAddress};
+  };
+  try{
+    // Prefer the authenticated KHR server endpoint. Area lookup must not be blocked
+    // merely because the staff member has not logged in yet or the device is pending.
+    if(state.auth){
+      try{
+        const token=await ensureToken();
+        const data=await postDrive({action:"reverse_geocode",idToken:token,latitude:lat,longitude:lng},{signal:controller.signal});
+        if(requestSeq===geocodeRequestSeq)resolved=normalizeAddress(data.address,data.displayName||data.display_name||data.formattedAddress||data.formatted_address||"");
+      }catch(e){lastError=e;}
+    }
+    // Public fallback: OpenStreetMap Nominatim. Requests are cached and throttled;
+    // only coordinates are used, and no staff/account data is sent.
+    if(!resolved){
+      const now=Date.now(),lastPublic=Number(localStorage.getItem("khr_nominatim_last_request")||0);
+      if(now-lastPublic<1100)throw lastError||new Error("Reverse-geocode rate limit; retry shortly");
+      try{localStorage.setItem("khr_nominatim_last_request",String(now))}catch(e){}
+      const url=`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=18&addressdetails=1`;
+      const res=await fetch(url,{method:"GET",headers:{Accept:"application/json"},signal:controller.signal,cache:"no-store"});
+      if(!res.ok)throw new Error(`OpenStreetMap geocoder returned HTTP ${res.status}`);
+      const data=await res.json();
+      if(!data||!data.address)throw new Error("No readable area name was returned for these coordinates");
+      resolved=normalizeAddress(data.address,data.display_name||"");
+    }
+    if(requestSeq===geocodeRequestSeq&&resolved){
+      state.gps.placeName=resolved.placeName;state.gps.address=resolved.address;state.gps.fullAddress=resolved.fullAddress;
+      const savedGeo={time:Date.now(),placeName:resolved.placeName,address:resolved.address,fullAddress:resolved.fullAddress};
+      geocodeCache.set(cacheKey,savedGeo);saveOfflineGeocode(cacheKey,savedGeo);
+      if(geocodeCache.size>300)geocodeCache.delete(geocodeCache.keys().next().value);
+    }
+  }catch(e){
+    const msg=String(e&&e.message||"");
+    if(/Device approval pending/i.test(msg))state.deviceStatus="pending";
+    if(/Device rejected by admin/i.test(msg))state.deviceStatus="rejected";
+    if(requestSeq===geocodeRequestSeq&&!cached){
+      state.gps.placeName=state.config.route||"GPS Location";
+      state.gps.address=`${lat.toFixed(5)}, ${lng.toFixed(5)}`;state.gps.fullAddress=state.gps.address;
+    }
+    console.warn("KHR reverse geocoding:",msg);
+  }finally{
+    clearTimeout(timer);geocodeBusy=false;geocodeActiveKey="";
+    if(requestSeq===geocodeRequestSeq){state.gps.mapUrl=buildMapUrl(lat,lng);updateStamp();updateDashboard()}
+    const pending=geocodePending;geocodePending=null;
+    if(pending&&((Math.abs(Number(pending.lat)-lat)+Math.abs(Number(pending.lng)-lng))>0.00001))resolvePlace(pending.lat,pending.lng,pending.force);
+  }
+}
+let fallbackStampMapCache={key:"",dataUrl:""};
+function updateMapPreview(){
+  const img=$("liveMapThumb"),link=$("liveMapLink"),label=$("liveMapLabel");if(!img||!link||!label)return;
+  img.onerror=()=>{
+    const key=`${Number(state.gps.lat).toFixed(5)},${Number(state.gps.lng).toFixed(5)}`;
+    const candidates=getMapUrlCandidates(state.gps.lat,state.gps.lng),failed=Number(img.dataset.mapAttempt||0);
+    if(failed<candidates.length-1){img.dataset.mapAttempt=String(failed+1);img.dataset.mapSource=candidates[failed+1];img.src=candidates[failed+1];return}
+    const saved=loadOfflineMap(key);
+    if(saved&&img.dataset.mapSource!=="offline:"+key){img.dataset.mapSource="offline:"+key;img.src=saved;return}
+    const fallback=makeFallbackStampMap();img.dataset.mapSource="fallback:"+key;img.src=fallback.img.toDataURL("image/png");
+    label.textContent="GPS GRID fallback · Road map unavailable";
+  };
+  if(state.gps.lat==null){img.style.display="none";label.textContent="Waiting for GPS location…";return}
+  if(state.gps.mapUrl){if(img.dataset.mapSource!==state.gps.mapUrl){img.dataset.mapAttempt="0";img.src=state.gps.mapUrl;img.dataset.mapSource=state.gps.mapUrl;}}
+  else{
+    const key=`${Number(state.gps.lat).toFixed(5)},${Number(state.gps.lng).toFixed(5)}`;
+    const offlineMap=loadOfflineMap(`${Number(state.gps.lat).toFixed(5)},${Number(state.gps.lng).toFixed(5)}`)||"";
+    if(offlineMap){img.src=offlineMap;img.dataset.mapSource="offline:"+key;}
+    else if(fallbackStampMapCache.key!==key||!fallbackStampMapCache.dataUrl){
+      const fallback=makeFallbackStampMap();
+      fallbackStampMapCache={key,dataUrl:fallback.img.toDataURL("image/png")};
+    }
+    if(!offlineMap&&img.dataset.mapSource!=="fallback:"+key){img.src=fallbackStampMapCache.dataUrl;img.dataset.mapSource="fallback:"+key;}
+  }
+  img.style.display="block";
+  link.href=`https://www.google.com/maps?q=${state.gps.lat},${state.gps.lng}`;
+  label.textContent=`GPS MAP · ${state.gps.placeName||"GPS Location"} · ${Number(state.gps.lat).toFixed(5)}, ${Number(state.gps.lng).toFixed(5)} · © OpenStreetMap`;
+}
+function openCurrentGpsInGoogleMaps(){
+  const lat=Number(state.gps.lat),lng=Number(state.gps.lng);
+  if(state.gps.lat===null||state.gps.lng===null||!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180){
+    toast("GPS location is not available yet. Please wait for GPS.");return;
+  }
+  const url=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lat+","+lng)}`;
+  const opened=window.open(url,"_blank","noopener,noreferrer");
+  if(!opened)toast("Google Maps could not open. Please allow pop-ups or use the map preview below.");
+}
+const liveAddressEl=$("liveAddress"),dashAddressEl=$("dashAddress");
+if(liveAddressEl){
+  liveAddressEl.addEventListener("click",openCurrentGpsInGoogleMaps);
+  liveAddressEl.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openCurrentGpsInGoogleMaps();}});
+}
+if(dashAddressEl){
+  dashAddressEl.addEventListener("click",openCurrentGpsInGoogleMaps);
+  dashAddressEl.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openCurrentGpsInGoogleMaps();}});
+}
+let gpsPreviousFix=null;
+let gpsWatchLastSuccess=0;
+let gpsLastAcceptedAccuracy=Infinity;
+let gpsRetryTimer=null;
+let gpsRetryCount=0;
+const GPS_RETRY_MAX_MS=30000;
+const GPS_MAX_SPEED_KMH=300;
+const GPS_STALE_AFTER_MS=45000;
+function gpsDistanceMeters(lat1,lng1,lat2,lng2){
+  const rad=v=>v*Math.PI/180,dLat=rad(lat2-lat1),dLng=rad(lng2-lng1);
+  const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLng/2)**2;
+  return 6371000*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function gpsQuality(accuracy){
+  if(!Number.isFinite(accuracy))return {label:"Unknown",level:"unknown"};
+  if(accuracy<=5)return {label:"Excellent",level:"excellent"};
+  if(accuracy<=15)return {label:"High",level:"high"};
+  if(accuracy<=50)return {label:"Fair",level:"fair"};
+  return {label:"Weak",level:"weak"};
+}
+function inspectGpsFix(c,now=Date.now()){
+  const accuracy=Number(c.accuracy);
+  const valid=Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)&&
+    Math.abs(c.latitude)<=90&&Math.abs(c.longitude)<=180&&!(c.latitude===0&&c.longitude===0)&&
+    Number.isFinite(accuracy)&&accuracy>0&&accuracy<=5000;
+  let impossibleJump=false,speedKmh=0,distance=0,dt=0;
+  if(valid&&gpsPreviousFix){
+    dt=(now-gpsPreviousFix.time)/1000;
+    if(dt>=2&&dt<=180){
+      distance=gpsDistanceMeters(gpsPreviousFix.lat,gpsPreviousFix.lng,c.latitude,c.longitude);
+      speedKmh=distance/dt*3.6;
+      // Ignore GPS jitter inside the reported uncertainty radius.
+      const uncertainty=Math.max(5,Number(c.accuracy)||0,Number(gpsPreviousFix.accuracy)||0);
+      impossibleJump=distance>Math.max(1000,uncertainty*8)&&speedKmh>GPS_MAX_SPEED_KMH;
+    }
+  }
+  if(valid&&(!gpsPreviousFix||!impossibleJump)){
+    gpsPreviousFix={lat:c.latitude,lng:c.longitude,time:now,accuracy:Number(c.accuracy)||9999};
+  }
+  const quality=gpsQuality(Number(c.accuracy));
+  return {valid,fake:!valid||impossibleJump,reason:!valid?"Invalid GPS coordinates":impossibleJump?`Unusual GPS jump (${Math.round(speedKmh)} km/h)`:"",speedKmh,distance,quality};
+}
+function acceptGpsPosition(pos){
+  const c=pos.coords,now=Date.now(),check=inspectGpsFix(c,now);
+  if(!check.valid||check.fake)return check;
+  const accuracy=Number(c.accuracy);
+  if(!Number.isFinite(accuracy)||accuracy<=0)return {...check,valid:false,fake:true,reason:"Invalid GPS accuracy"};
+  // Prefer a fresh, more accurate fix; do not let a sudden low-quality reading
+  // overwrite a recent high-quality location unless it is clearly newer/useful.
+  const previousAge=now-(state.gps.fixTime||0);
+  const isBetter=accuracy<=gpsLastAcceptedAccuracy;
+  const isFresh=previousAge>15000;
+  const isMeaningfulMove=state.gps.lat==null||gpsDistanceMeters(state.gps.lat,state.gps.lng,c.latitude,c.longitude)>Math.max(15,accuracy);
+  if(isBetter||isFresh||isMeaningfulMove||state.gps.lat==null){
+    state.gps.lat=c.latitude;state.gps.lng=c.longitude;state.gps.acc=accuracy;
+    gpsLastAcceptedAccuracy=accuracy;state.gps.fixTime=now;
+    state.gps.speed=Number.isFinite(c.speed)&&c.speed>=0?c.speed:check.speedKmh/3.6;
+    state.gps.heading=Number.isFinite(c.heading)?c.heading:null;
+    state.gps.altitude=Number.isFinite(c.altitude)?c.altitude:null;
+    state.gps.altitudeAccuracy=Number.isFinite(c.altitudeAccuracy)?c.altitudeAccuracy:null;
+    state.gps.fakeAlert=false;state.gps.fakeReason="";
+    resolvePlace(c.latitude,c.longitude);
+  }
+  check.accepted=isBetter||isFresh||isMeaningfulMove||state.gps.lat==null;
+  return check;
+}
+function setGpsStatus(check,source="GPS"){
+  const pill=$("dashGpsPill");if(!pill)return;
+  if(!navigator.onLine&&state.gps.lat!=null){
+    pill.className="pill warn";pill.textContent=`GPS Offline · ±${Math.round(state.gps.acc||0)}m`;return;
+  }
+  if(check?.fake){pill.className="pill bad";pill.textContent="GPS verification warning";return}
+  if(state.gps.lat==null){pill.className="pill warn";pill.textContent="Waiting for GPS fix";return}
+  const q=gpsQuality(Number(state.gps.acc));
+  pill.className=q.level==="weak"||q.level==="fair"?"pill warn":"pill";
+  pill.textContent=`${source} · ${q.label} ±${Math.round(state.gps.acc||0)}m`;
+}
+function handleGpsError(err){
+  const p=$("dashGpsPill");
+  if(err?.code===1){if(p){p.className="pill bad";p.textContent="Location permission denied"}if(gpsRetryTimer){clearTimeout(gpsRetryTimer);gpsRetryTimer=null}return}
+  if(p){
+    if(err?.code===2){p.className="pill warn";p.textContent="GPS signal unavailable · retrying…"}
+    else if(err?.code===3){p.className="pill warn";p.textContent="GPS timeout · retrying…"}
+    else{p.className="pill warn";p.textContent="GPS temporarily unavailable · retrying…"}
+  }
+  if(state.gpsCheckEnabled&&!gpsRetryTimer&&navigator.geolocation){
+    const delay=Math.min(2000*Math.pow(2,Math.min(gpsRetryCount,4)),GPS_RETRY_MAX_MS);gpsRetryCount++;
+    gpsRetryTimer=setTimeout(()=>{gpsRetryTimer=null;if(!document.hidden)requestGps()},delay);
+  }
+}
+function requestGps(){
+  if(!navigator.geolocation){const p=$("dashGpsPill");if(p){p.className="pill bad";p.textContent="GPS unavailable"}return}
+  const pill=$("dashGpsPill");if(pill){pill.className="pill warn";pill.textContent="Acquiring high-accuracy GPS…"}
+  navigator.geolocation.getCurrentPosition(pos=>{
+    gpsWatchLastSuccess=Date.now();gpsRetryCount=0;if(gpsRetryTimer){clearTimeout(gpsRetryTimer);gpsRetryTimer=null}
+    const check=acceptGpsPosition(pos);setGpsStatus(check,"GPS Fix");
+    updateStamp();updateDashboard();
+  },handleGpsError,{enableHighAccuracy:true,timeout:45000,maximumAge:0});
+}
+let lastGpsUiUpdate=0;
+function startGpsWatch(){
+  if(!navigator.geolocation||state.gpsWatch!==null)return;
+  state.gpsWatch=navigator.geolocation.watchPosition(pos=>{
+    gpsWatchLastSuccess=Date.now();gpsRetryCount=0;if(gpsRetryTimer){clearTimeout(gpsRetryTimer);gpsRetryTimer=null}
+    const check=acceptGpsPosition(pos),now=Date.now();
+    if(now-lastGpsUiUpdate>=1000){lastGpsUiUpdate=now;updateStamp();updateDashboard()}
+    setGpsStatus(check,"Live GPS");
+  },handleGpsError,{enableHighAccuracy:true,maximumAge:1000,timeout:45000});
+}
+$("btnRefreshGps").addEventListener("click",()=>{requestGps();toast("GPS update requested")});
+const gpsCheckBox=$("gpsLocationCheckActive"),gpsCheckState=$("gpsCheckState");
+if(gpsCheckBox){
+  gpsCheckBox.checked=state.gpsCheckEnabled;
+  const paintGpsCheck=()=>{
+    if(gpsCheckState)gpsCheckState.textContent=state.gpsCheckEnabled?"GPS monitoring enabled":"GPS monitoring paused";
+    gpsCheckBox.setAttribute("aria-checked",String(state.gpsCheckEnabled));
+  };
+  paintGpsCheck();
+  gpsCheckBox.addEventListener("change",()=>{
+    state.gpsCheckEnabled=gpsCheckBox.checked;
+    try{localStorage.setItem(GPS_CHECK_KEY,String(state.gpsCheckEnabled))}catch(e){}
+    if(state.gpsCheckEnabled){
+      requestGps();
+      startGpsWatch();
+      toast("GPS location checking activated");
+    }else{
+      if(state.gpsWatch!==null&&navigator.geolocation){navigator.geolocation.clearWatch(state.gpsWatch);state.gpsWatch=null}
+      if(gpsRetryTimer){clearTimeout(gpsRetryTimer);gpsRetryTimer=null}
+      const pill=$("dashGpsPill");if(pill){pill.className="pill bad";pill.textContent="GPS monitoring is OFF"}
+      const v5=$("v5GpsStatus");if(v5)v5.textContent="Paused";
+      updateDashboard();updateStamp();
+      toast("GPS location checking paused");
+    }
+    paintGpsCheck();
+  });
+}
+
+async function stopCamera(){
+  state.cameraRequestId++;
+  const old=state.stream;state.stream=null;state.torchOn=false;state.cameraStarting=false;
+  if(old){const track=old.getVideoTracks()[0];if(track&&track.readyState==="live"){try{await track.applyConstraints({advanced:[{torch:false}]})}catch(e){}}old.getTracks().forEach(t=>{try{t.stop()}catch(e){}})}
+  if(video.srcObject)video.srcObject=null;updateTorchButton();
+}
+let shutterAudioContext=null;
+async function warmShutterAudio(){
+  try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+    shutterAudioContext=shutterAudioContext||new AudioCtx();
+    if(shutterAudioContext.state==="suspended")shutterAudioContext.resume().catch(()=>{});
+  }catch(e){}
+}
+function applyVideoTransform(){
+  if(!video)return;
+  video.style.transform=(state.facingMode==="user"?"scaleX(-1) ":"")+`scale(${state.zoom})`;
+}
+async function startCamera(){
+  warmShutterAudio();
+  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){toast("Camera/GPS blocked: this content:// file is not a secure origin. Open the HTML from an HTTPS website (or localhost) and allow Camera and Location permissions in Chrome.");return}
+  if(state.cameraStarting)await stopCamera();
+  if(state.stream&&state.stream.getVideoTracks().some(t=>t.readyState==="live"))return;
+  const requestId=++state.cameraRequestId;state.cameraStarting=true;
+  try{
+    let stream;
+    try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:state.facingMode},width:{ideal:1920},height:{ideal:1080}},audio:false})}
+    catch(firstError){if(requestId!==state.cameraRequestId)return;stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:state.facingMode},width:{ideal:1280},height:{ideal:720}},audio:false})}
+    if(requestId!==state.cameraRequestId){stream.getTracks().forEach(t=>t.stop());return}
+    state.stream=stream;video.srcObject=stream;applyVideoTransform();
+    await video.play().catch(()=>{});
+    if(requestId!==state.cameraRequestId){stream.getTracks().forEach(t=>t.stop());return}
+    updateCameraButtons();updateTorchButton();toast(state.facingMode==="user"?"Front camera active":"Rear camera active — tap 🔦 for flash");
+  }catch(err){if(requestId===state.cameraRequestId)toast("Could not open camera; check permissions, HTTPS and camera access")}
+  finally{if(requestId===state.cameraRequestId)state.cameraStarting=false}
+}
+async function switchCamera(){if(state.cameraSwitchBusy)return;state.cameraSwitchBusy=true;const oldMode=state.facingMode,target=oldMode==="environment"?"user":"environment";const a=$("btnSwitchCam"),b=$("btnCameraMode");if(a)a.disabled=true;if(b)b.disabled=true;try{await stopCamera();state.facingMode=target;await startCamera();if(!state.stream)state.facingMode=oldMode;updateCameraButtons()}finally{state.cameraSwitchBusy=false;if(a)a.disabled=false;if(b)b.disabled=false;updateCameraButtons()}}
+function updateCameraButtons(){$("btnCameraMode").textContent=state.facingMode==="user"?"📷 Switch to Back":"🤳 Switch to Front";$("btnSwitchCam").textContent="📷 Open Camera"}
+function updateTorchButton(){const btn=$("btnTorch");if(!btn)return;btn.textContent=state.torchOn?"🔦 Flash On":"🔦 Flash Off";btn.style.borderColor=state.torchOn?"#fbbf24":"";btn.style.color=state.torchOn?"#fcd34d":"#fff";btn.disabled=state.facingMode!=="environment"||!state.stream;btn.style.opacity=btn.disabled?".55":"1";btn.title="Rear camera flash; phone and browser support required"}
+async function toggleTorch(){
+  if(!state.stream){toast("Open the rear camera first");return}if(state.facingMode!=="environment"){toast("Select the rear camera for flash");return}
+  const track=state.stream.getVideoTracks()[0];if(!track||track.readyState!=="live"){toast("Rear camera is not active");return}
+  const next=!state.torchOn;
+  try{const caps=typeof track.getCapabilities==="function"?track.getCapabilities():null;if(!caps||!("torch" in caps)||caps.torch!==true){toast("This camera/browser does not report Torch support. Use the phone flashlight if needed.");return}if(typeof track.applyConstraints!=="function")throw new Error("Torch constraints are unavailable");await track.applyConstraints({advanced:[{torch:next}]});state.torchOn=next;updateTorchButton();toast(next?"Rear camera flash turned on":"Flash turned off")}
+  catch(e){state.torchOn=false;updateTorchButton();toast("Flash is unsupported by this camera/browser. Use the phone flashlight or capture without flash.")}
+}
+$("btnSwitchCam").addEventListener("click",()=>{
+  goView("view-camera");
+});
+$("btnCameraMode").addEventListener("click",switchCamera);
+$("btnTorch").addEventListener("click",toggleTorch);
+$("btnToggleGrid").addEventListener("click",()=>{state.showGrid=!state.showGrid;$("gridOverlay").classList.toggle("show",state.showGrid)});
+document.querySelectorAll(".zoom-btn").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".zoom-btn").forEach(x=>x.classList.remove("active"));btn.classList.add("active");
+  state.zoom=Number(btn.dataset.zoom)||1;applyVideoTransform();
+}));
+document.querySelectorAll(".mode-tab").forEach(tab=>tab.addEventListener("click",async()=>{
+  document.querySelectorAll(".mode-tab").forEach(t=>t.classList.remove("active"));tab.classList.add("active");state.mode=tab.dataset.mode;
+  updateStamp();
+}));
+$("btnUploadFallback").addEventListener("click",()=>$("fileInputFallback").click());
+$("fileInputFallback").addEventListener("change",e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  if(!file.type.startsWith("image/")){toast("Select an image only");return}
+  const reader=new FileReader();
+  reader.onload=ev=>{const img=new Image();img.onload=()=>captureAndStamp(img,"Gallery / File");img.onerror=()=>toast("Could not open image");img.src=ev.target.result};
+  reader.readAsDataURL(file);e.target.value="";
+});
+let khrServerClockOffsetMs=0;
+let khrServerClockCheckedAt=0;
+async function refreshServerClock(){
+  if(navigator.onLine===false||!state.auth)return {trusted:false,reason:"offline"};
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),2500);
+  try{
+    const token=await ensureToken();
+    const before=Date.now();
+    const result=await postDrive({action:"server_time",idToken:token},{signal:controller.signal});
+    const after=Date.now();
+    const serverMs=Date.parse(result.serverTime);
+    if(!Number.isFinite(serverMs))throw new Error("Invalid server time response");
+    const midpoint=(before+after)/2;
+    khrServerClockOffsetMs=serverMs-midpoint;
+    khrServerClockCheckedAt=Date.now();
+    return {trusted:Math.abs(khrServerClockOffsetMs)<=120000,offsetMs:khrServerClockOffsetMs,serverTime:result.serverTime};
+  }catch(e){return {trusted:false,reason:e?.name==="AbortError"?"server-time-timeout":(e.message||"server-time-unavailable")};}
+  finally{clearTimeout(timer)}
+}
+function getTrustedNow(){return new Date(Date.now()+khrServerClockOffsetMs)}
+function formatNow(dateOverride){
+  const d=dateOverride instanceof Date?dateOverride:getTrustedNow(),opts={timeZone:"Asia/Karachi"};
+  return{
+    date:new Intl.DateTimeFormat("en-GB",{...opts,day:"2-digit",month:"2-digit",year:"numeric"}).format(d),
+    time:new Intl.DateTimeFormat("en-PK",{...opts,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(d),
+    iso:d.toISOString()
+  };
+}
+function genCode(){
+  const bytes=new Uint8Array(5);
+  if(globalThis.crypto?.getRandomValues)crypto.getRandomValues(bytes);
+  else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
+  const token=Array.from(bytes,b=>b.toString(36).padStart(2,"0")).join("").toUpperCase().slice(0,8);
+  return "KHR-"+Date.now().toString(36).toUpperCase().slice(-4)+"-"+token;
+}
+function updateCameraOverlayLayout(){
+  const stage=document.querySelector(".camera-stage"),card=$("liveStampCard");
+  if(!stage||!card)return;
+  const sr=stage.getBoundingClientRect(),cr=card.getBoundingClientRect();
+  const occupied=Math.max(118,Math.ceil(sr.bottom-cr.top+12));
+  stage.style.setProperty("--stamp-height",occupied+"px");
+}
+if("ResizeObserver" in window){
+  const stampObserver=new ResizeObserver(()=>updateCameraOverlayLayout());
+  const stampCard=$("liveStampCard");if(stampCard)stampObserver.observe(stampCard);
+}
+window.addEventListener("resize",updateCameraOverlayLayout);
+function updateStamp(){
+  const n=formatNow(),coords=state.gps.lat!==null?`Lat: ${state.gps.lat.toFixed(6)} | Lng: ${state.gps.lng.toFixed(6)} | ±${Math.round(state.gps.acc||0)}m | ${Number.isFinite(state.gps.speed)?(state.gps.speed*3.6).toFixed(1)+" km/h":"Speed --"}`:"Lat: -- | Lng: -- | Accuracy --";
+  $("dashClock").textContent=n.time;$("dashDate").textContent=n.date;
+  $("liveDateTime").textContent=`${n.date} — ${n.time}`;
+  const stampLocation=state.gps.placeName||state.config.route||state.gps.address||"GPS Location";
+  $("liveAddress").textContent=`📍 ${stampLocation}${state.config.route&&state.config.route!==stampLocation?" | Route: "+state.config.route:""}`;
+  updateMapPreview();
+  $("liveCoords").textContent=coords;$("dashCoords").textContent=coords;
+  $("liveMetaLine").textContent=`Mode: ${state.mode} | ${state.config.staff||state.config.company}`;
+  $("liveCodeBadge").textContent="#LIVE";
+}
+
+function isLocationAlert(record){
+  if(!record)return false;
+  if(record.antiFakeAlert===true)return true;
+  const alertText=String(record.antiFakeAlert||"").replace(/TIME NOT SERVER VERIFIED/gi,"").replace(/[;|,]/g," ").trim();
+  return Boolean(alertText||record.fakeReason);
+}
+
+function updateDashboard(){
+  const today=formatNow().date,total=state.records.length;
+  $("kpiTotal").textContent=total;$("kpiToday").textContent=state.records.filter(r=>r.date===today).length;
+  $("kpiAlerts").textContent=state.records.filter(isLocationAlert).length;
+  $("kpiAcc").textContent=state.gps.acc!=null?`±${Math.round(state.gps.acc)}m · ${gpsQuality(Number(state.gps.acc)).label}`:"±--m";
+  $("dashCompany").textContent=`Company: ${state.config.company}`;
+  updateV5SystemStatus();
+  $("dashAddress").textContent=`Location: ${state.config.route||state.gps.address} · Tap to open Google Maps`;
+  const counts={"Attendance":0,"Shop Visit":0,"Door to Door":0,"Other / Legacy":0};
+  state.records.forEach(r=>{
+    const raw=String(r.mode||"").trim().toLowerCase();
+    const key=raw==="attendance"||raw==="work attendance"?"Attendance":
+      raw==="shop visit"||raw==="field visit"?"Shop Visit":
+      raw==="door to door"||raw==="delivery proof"?"Door to Door":"Other / Legacy";
+    counts[key]++;
+  });
+  const max=Math.max(1,...Object.values(counts)),height=n=>Math.max(14,Math.round(n/max*86))+"px";
+  [["Attendance","cntAtt","barAtt"],["Shop Visit","cntVisit","barVisit"],["Door to Door","cntDel","barDel"],["Other / Legacy","cntIns","barIns"]].forEach(([key,c,b])=>{$(c).textContent=counts[key];$(b).style.height=height(counts[key])});
+}
+function wrapLines(ctx,text,maxWidth){
+  const words=String(text||"").split(/\s+/).filter(Boolean);const lines=[];let line="";
+  for(const word of words){let part="";for(const ch of Array.from(word)){const test=part+ch;if(ctx.measureText(test).width>maxWidth&&part){if(line){lines.push(line);line=""}lines.push(part);part=ch}else part=test}if(!part)continue;const test=line?line+" "+part:part;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=part}else line=test}
+  if(line)lines.push(line);return lines.length?lines:[""];
+}
+function drawStamp(ctx,w,h,record,mapImg){
+  const pad=Math.round(w*.018),boxW=w-pad*2;
+  const mapW=Math.round(boxW*.25),gap=Math.round(w*.018);
+  const infoX=pad+mapW+gap+10,maxTextW=boxW-mapW-gap-26;
+  const fs=Math.max(17,Math.round(w/43)),subFs=Math.max(14,Math.round(fs*.82));
+  const lineGap=Math.round(subFs*1.34);
+  ctx.save();
+  const lines=[];
+  const stampFont="system-ui, Segoe UI, Arial, sans-serif";
+  ctx.font=`bold ${fs}px ${stampFont}`;
+  wrapLines(ctx,`${record.company} | ${record.code}`,maxTextW).forEach(t=>lines.push({text:t,font:`bold ${fs}px ${stampFont}`,color:"#34d399",h:Math.round(fs*1.3)}));
+  ctx.font=`bold ${Math.round(fs*.9)}px ${stampFont}`;
+  wrapLines(ctx,`${record.date} • ${record.time} • ${record.mode}`,maxTextW).forEach(t=>lines.push({text:t,font:`bold ${Math.round(fs*.9)}px ${stampFont}`,color:"#ffffff",h:Math.round(fs*1.25)}));
+  ctx.font=`${subFs}px ${stampFont}`;
+  wrapLines(ctx,`Area / Location: ${record.placeName||record.address||record.fullAddress||"GPS Location"}`,maxTextW).forEach(t=>lines.push({text:t,font:`bold ${subFs}px ${stampFont}`,color:"#ffffff",h:Math.round(lineGap*1.12)}));
+  wrapLines(ctx,`GPS: ${record.lat==null?"Unavailable":record.lat.toFixed(6)+", "+record.lng.toFixed(6)}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px ${stampFont}`,color:"#93c5fd",h:lineGap}));
+  if(record.staff!=="-")wrapLines(ctx,`Staff: ${record.staff}${record.staffId?" | ID: "+record.staffId:""}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px ${stampFont}`,color:"#fde68a",h:lineGap}));
+  if(record.note)wrapLines(ctx,`Note: ${record.note}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px ${stampFont}`,color:"#6ee7b7",h:lineGap}));
+  if(record.sourceType&&record.sourceType!=="LIVE CAMERA")wrapLines(ctx,`Source: ${record.sourceType} (Not Live Camera)`,maxTextW).forEach(t=>lines.push({text:t,font:`bold ${subFs}px ${stampFont}`,color:"#fbbf24",h:lineGap}));
+  const contentH=lines.reduce((acc,l)=>acc+l.h,0);
+  const maxBoxH=Math.max(150,Math.round(h*0.60));
+  const boxH=Math.min(maxBoxH,Math.max(Math.round(w*.25),contentH+42));
+  const y=Math.max(pad,h-boxH-pad);
+  const mapH=Math.max(60,boxH-18),mapX=pad+8,mapY=y+9;
+  ctx.fillStyle="rgba(3,10,22,.68)";ctx.fillRect(pad,y,boxW,boxH);
+  ctx.strokeStyle="rgba(125,211,252,.88)";ctx.lineWidth=Math.max(2,w/600);ctx.strokeRect(pad,y,boxW,boxH);
+  if(mapImg){
+    ctx.save();ctx.beginPath();ctx.rect(mapX,mapY,mapW,mapH);ctx.clip();
+    ctx.drawImage(mapImg,mapX,mapY,mapW,mapH);
+    ctx.restore();
+    ctx.strokeStyle="#38bdf8";ctx.lineWidth=Math.max(2,w/650);ctx.strokeRect(mapX,mapY,mapW,mapH);
+  }else{
+    ctx.fillStyle="#172638";ctx.fillRect(mapX,mapY,mapW,mapH);
+    ctx.fillStyle="#fff";ctx.font=`bold ${Math.max(12,Math.round(w*.018))}px ${stampFont}`;ctx.textAlign="center";ctx.fillText("GPS MAP",mapX+mapW/2,mapY+mapH/2);
+  }
+  ctx.save();ctx.beginPath();ctx.rect(infoX-2,y+6,maxTextW+4,boxH-12);ctx.clip();
+  let curY=y+17;
+  for(const l of lines){
+    if(curY+l.h>y+boxH-6)break;
+    const isRTL=/[\u0600-\u06FF]/.test(l.text);ctx.direction=isRTL?"rtl":"ltr";ctx.textAlign=isRTL?"right":"left";
+    const safeLine=isRTL?l.text.replace(/([A-Za-z0-9._:+-]+)/g,"\u2066$1\u2069"):l.text;
+    ctx.font=l.font;ctx.fillStyle=l.color;curY+=l.h;
+    ctx.fillText(safeLine,isRTL?infoX+maxTextW:infoX,curY-4,maxTextW);
+  }
+  ctx.restore();
+  ctx.restore();
+}
+function makeFallbackStampMap(){
+  const c=document.createElement("canvas");c.width=640;c.height=440;const x=c.getContext("2d");
+  x.fillStyle="#e8eef2";x.fillRect(0,0,c.width,c.height);
+  x.strokeStyle="#c3d0d8";x.lineWidth=3;
+  for(let i=0;i<=640;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,440);x.stroke()}
+  for(let i=0;i<=440;i+=55){x.beginPath();x.moveTo(0,i);x.lineTo(640,i);x.stroke()}
+  x.strokeStyle="#fff";x.lineWidth=15;
+  [[-30,100,680,320],[100,-30,430,470],[0,360,640,80]].forEach(a=>{x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(a[2],a[3]);x.stroke()});
+  x.fillStyle="#0f172a";x.font="bold 25px system-ui,Arial";x.textAlign="center";x.fillText("GPS GRID — NOT A ROAD MAP",320,55);
+  x.fillStyle="#ef4444";x.beginPath();x.arc(320,220,18,0,Math.PI*2);x.fill();
+  x.fillStyle="#fff";x.beginPath();x.arc(320,220,7,0,Math.PI*2);x.fill();
+  x.fillStyle="#334155";x.font="20px system-ui,Arial";x.fillText(`${Number(state.gps.lat).toFixed(5)}, ${Number(state.gps.lng).toFixed(5)}`,320,405);
+  return {img:c,url:""};
+}
+async function fetchStampMapImage(gpsSnapshot=state.gps){
+  if(gpsSnapshot.lat==null||gpsSnapshot.lng==null)return makeFallbackStampMap();
+  const key=`${Number(gpsSnapshot.lat).toFixed(5)},${Number(gpsSnapshot.lng).toFixed(5)}`;
+  const saved=loadOfflineMap(key);
+  if(navigator.onLine===false&&saved){
+    const cachedImg=new Image();cachedImg.src=saved;
+    try{await new Promise((resolve,reject)=>{cachedImg.onload=resolve;cachedImg.onerror=reject});return {img:cachedImg,url:""}}catch(e){}
+  }
+  for(const mapUrl of getMapUrlCandidates(gpsSnapshot.lat,gpsSnapshot.lng)){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),650);let objectUrl="";
+    try{
+      const response=await fetch(mapUrl,{mode:"cors",cache:"force-cache",signal:controller.signal});
+      if(!response.ok)throw new Error("Map request failed: "+response.status);
+      const blob=await response.blob();if(!/^image\//i.test(blob.type||""))throw new Error("Map response was not an image");
+      objectUrl=URL.createObjectURL(blob);const img=new Image();
+      await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("Map image could not load"));img.src=objectUrl});
+      try{const reader=new FileReader();reader.onload=()=>saveOfflineMapMemory(key,reader.result);reader.readAsDataURL(blob)}catch(e){}
+      return {img,url:objectUrl};
+    }catch(e){if(objectUrl)URL.revokeObjectURL(objectUrl)}
+    finally{clearTimeout(timer)}
+  }
+  if(saved){
+    const cachedImg=new Image();cachedImg.src=saved;
+    try{await new Promise((resolve,reject)=>{cachedImg.onload=resolve;cachedImg.onerror=reject});return {img:cachedImg,url:""}}catch(e){}
+  }
+  return makeFallbackStampMap();
+}
+function exactBase64ByteLength(b64){
+  const clean=String(b64||"").replace(/\s+/g,"");
+  if(!clean)return 0;
+  const padding=clean.endsWith("==")?2:(clean.endsWith("=")?1:0);
+  return Math.max(0,Math.floor(clean.length*3/4)-padding);
+}
+function encodeJpegWithinLimit(targetCanvas,maxBytes=5.5*1024*1024){
+  const qualities=[0.90,0.82,0.74,0.65,0.55,0.45];
+  let workCanvas=targetCanvas;
+  let dataUrl="";
+  for(let pass=0;pass<3;pass++){
+    for(const q of qualities){
+      dataUrl=workCanvas.toDataURL("image/jpeg",q);
+      const comma=dataUrl.indexOf(",");
+      const b64=comma>=0?dataUrl.slice(comma+1):"";
+      if(exactBase64ByteLength(b64)<=maxBytes)return dataUrl;
+    }
+    const nextW=Math.max(640,Math.round(workCanvas.width*0.85));
+    const nextH=Math.max(640,Math.round(workCanvas.height*0.85));
+    if(nextW===workCanvas.width&&nextH===workCanvas.height)break;
+    const resized=document.createElement("canvas");
+    resized.width=nextW;resized.height=nextH;
+    const rctx=resized.getContext("2d",{alpha:false});
+    rctx.drawImage(workCanvas,0,0,nextW,nextH);
+    workCanvas=resized;
+  }
+  return dataUrl;
+}
+let captureBusy=false;
+async function captureAndStamp(src,sourceType="LIVE CAMERA"){
+  if(captureBusy){toast("Saving previous photo, please wait…");return}
+  const sw=src.videoWidth||src.naturalWidth||0,sh=src.videoHeight||src.naturalHeight||0;
+  if(!sw||!sh){toast("Image is not ready yet");return}
+  captureBusy=true;
+  // Freeze one internally consistent GPS snapshot immediately; never mix a later
+  // position with an address resolved for an earlier position.
+  const snapshotGps={lat:state.gps.lat,lng:state.gps.lng,acc:state.gps.acc,address:state.gps.address,placeName:state.gps.placeName,fullAddress:state.gps.fullAddress||state.gps.address,mapUrl:state.gps.mapUrl,fakeAlert:state.gps.fakeAlert,fakeReason:state.gps.fakeReason||""};
+  try{
+    $("liveCodeBadge").textContent="#LIVE";
+    const MAX_DIM=1920;
+    const maxEdge=Math.max(sw,sh);
+    const scale=maxEdge>MAX_DIM?MAX_DIM/maxEdge:1;
+    const tw=Math.max(1,Math.round(sw*scale)),th=Math.max(1,Math.round(sh*scale));
+    const z=sourceType==="LIVE CAMERA"?state.zoom:1;
+    const cropW=sw/z,cropH=sh/z,cropX=(sw-cropW)/2,cropY=(sh-cropH)/2;
+    const frameCanvas=document.createElement("canvas");
+    frameCanvas.width=tw;frameCanvas.height=th;
+    const frameCtx=frameCanvas.getContext("2d",{alpha:false});
+    if(sourceType==="LIVE CAMERA"&&state.facingMode==="user"){
+      frameCtx.save();frameCtx.translate(tw,0);frameCtx.scale(-1,1);frameCtx.drawImage(src,cropX,cropY,cropW,cropH,0,0,tw,th);frameCtx.restore();
+    }else frameCtx.drawImage(src,cropX,cropY,cropW,cropH,0,0,tw,th);
+
+    let clockCheck={trusted:false,reason:"not-checked"};
+    if(state.auth&&navigator.onLine!==false)clockCheck=await refreshServerClock();
+    if(document.fonts?.ready){try{await document.fonts.ready}catch(e){}}
+    const trustedDate=getTrustedNow();
+    const n=formatNow(trustedDate),code=genCode(),record={
+      id:genRecordId(),code,mode:state.mode,date:n.date,time:n.time,iso:n.iso,createdAt:n.iso,rawClientCreatedAt:new Date().toISOString(),
+      serverClockOffsetMs:Math.round(khrServerClockOffsetMs),serverClockCheckedAt:khrServerClockCheckedAt||null,
+      timeVerification:clockCheck.trusted?"SERVER_TIME_CHECKED":"UNVERIFIED_CLIENT_TIME",
+      timeWarning:clockCheck.trusted?"":(clockCheck.reason||"Server time unavailable"),
+      address:snapshotGps.address,placeName:snapshotGps.placeName,fullAddress:snapshotGps.fullAddress,mapUrl:snapshotGps.mapUrl,
+      googleMapsUrl:snapshotGps.lat!=null&&snapshotGps.lng!=null?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(snapshotGps.lat+","+snapshotGps.lng)}`:"",lat:snapshotGps.lat,lng:snapshotGps.lng,
+      accuracy:snapshotGps.acc,fakeReason:snapshotGps.fakeReason,staff:state.config.staff||"-",staffId:state.config.staffId,
+      company:state.config.company,note:state.config.note||"",antiFakeAlert:snapshotGps.fakeAlert,
+      sourceType,verification:clockCheck.trusted?"Server-time calibrated client capture":"Client clock not verified by server"
+    };
+    canvas.width=tw;canvas.height=th;
+    const ctx=canvas.getContext("2d",{alpha:false});
+    ctx.drawImage(frameCanvas,0,0);
+    const mapAsset=await fetchStampMapImage(snapshotGps).catch(()=>({img:makeFallbackStampMap().img,url:""}));
+    const stampMapImage=mapAsset?.img||null;
+    if(!stampMapImage)record.mapStampStatus="unavailable_or_timed_out";
+    drawStamp(ctx,tw,th,record,stampMapImage);
+    if(mapAsset?.url)URL.revokeObjectURL(mapAsset.url);
+    const imageData=encodeJpegWithinLimit(canvas);
+    record.integrityHash=await sha256Hex(String(imageData)+"\n"+JSON.stringify({code:String(record.code||""),iso:String(record.iso||""),lat:record.lat==null?null:Number(record.lat),lng:record.lng==null?null:Number(record.lng),address:String(record.address||""),staffId:String(record.staffId||""),mode:String(record.mode||"")}));
+    record.integrityAlgorithm=record.integrityHash?"SHA-256 (image + capture metadata)":"Unavailable in this browser";
+    record.imageBlob=dataUrlToBlob(imageData);
+    record.image=URL.createObjectURL(record.imageBlob);
+    __khrRecordObjectUrls.add(record.image);
+    state.records.unshift(record);
+    try{await dbPut(record)}catch(e){
+      state.records=state.records.filter(r=>String(r.id)!==String(record.id));
+      try{URL.revokeObjectURL(record.image);__khrRecordObjectUrls.delete(record.image)}catch(ignore){}
+      await refreshUI();
+      toast("Record was not saved to phone storage. Check browser storage space and try again.");
+      return;
+    }
+    // Android APK: save the FINAL stamped JPEG to the public Gallery immediately after IndexedDB succeeds.
+    // Browser-only mode remains unchanged; the native bridge is optional.
+    if(window.AndroidShare && typeof window.AndroidShare.saveImageToGallery === "function"){
+      try{
+        window.AndroidShare.saveImageToGallery(imageData, `${code}.jpg`, "image/jpeg", String(record.id));
+      }catch(galleryError){
+        console.warn("Native gallery save could not be started", galleryError);
+        toast("Record saved; gallery saving is not available.");
+      }
+    }
+    await refreshUI();
+    if(state.auth)syncRecordToDrive(record);else cloudStatus("Photo saved on the phone. Connect the device for Drive Sync.");
+    $("liveCodeBadge").textContent="#"+code;
+    toast(`${sourceType==="LIVE CAMERA"?"Camera photo":"Gallery photo"} saved: ${code}`);
+  }finally{
+    captureBusy=false;
+  }
+}
+
+function playShutterSound(){
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return;
+    shutterAudioContext=shutterAudioContext||new AudioCtx();
+    const ctx=shutterAudioContext;
+    const play=()=>{
+      const now=ctx.currentTime;
+      const osc=ctx.createOscillator();
+      const gain=ctx.createGain();
+      osc.type="triangle";
+      osc.frequency.setValueAtTime(1550,now);
+      osc.frequency.exponentialRampToValueAtTime(620,now+0.055);
+      gain.gain.setValueAtTime(0.0001,now);
+      gain.gain.exponentialRampToValueAtTime(0.22,now+0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001,now+0.085);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(now);osc.stop(now+0.09);
+      const tick=ctx.createOscillator();
+      const tickGain=ctx.createGain();
+      tick.type="sine";tick.frequency.setValueAtTime(920,now+0.075);
+      tickGain.gain.setValueAtTime(0.0001,now+0.075);
+      tickGain.gain.exponentialRampToValueAtTime(0.10,now+0.081);
+      tickGain.gain.exponentialRampToValueAtTime(0.0001,now+0.13);
+      tick.connect(tickGain);tickGain.connect(ctx.destination);
+      tick.start(now+0.075);tick.stop(now+0.135);
+    };
+    if(ctx.state==="suspended")ctx.resume().then(play).catch(()=>{});
+    else play();
+  }catch(err){}
+}
+$("btnCapture").addEventListener("click",()=>{
+  if(state.stream&&video.readyState>=2&&video.videoWidth){
+    playShutterSound();
+    captureAndStamp(video,"LIVE CAMERA");
+  }else toast("Start the camera or select an image from the gallery first");
+});
+function updateLastThumb(){
+  const rec=state.records[0],box=$("lastThumbBox"),image=rec?ensureRecordImageSrc(rec):"";
+  box.innerHTML=image?`<img src="${escapeHTML(image)}" alt="Last photo">`:"No Photo";
+}
+$("btnShareLatest").addEventListener("click",()=>{
+  const rec=state.records[0];
+  if(!rec){toast("Capture a photo first");return}
+  shareRecord(rec);
+});
+async function shareRecord(rec){
+  const summary=`${rec.company} | #${rec.code} (${rec.mode})\nDate: ${rec.date} ${rec.time}\nArea: ${rec.placeName||rec.address||rec.fullAddress||"GPS Location"}\nFull Address: ${rec.fullAddress||rec.address||"Not available"}${rec.lat!=null?`\nGPS: ${rec.lat.toFixed(6)}, ${rec.lng.toFixed(6)}`:""}${rec.staff!=="-"?`\nStaff: ${rec.staff}`:""}${rec.note?`\nNote: ${rec.note}`:""}`;
+  try{
+    if(navigator.share&&(rec.imageBlob instanceof Blob||rec.image)){
+      const rawBlob=await getRecordImageBlob(rec);
+      const mime=rawBlob.type||"image/jpeg";
+      const ext=mime.includes("png")?"png":mime.includes("webp")?"webp":"jpg";
+      const file=new File([rawBlob],`${rec.code}.${ext}`,{type:mime});
+      if(navigator.canShare?.({files:[file]})){
+        await navigator.share({title:rec.code,text:summary,files:[file]});
+        return;
+      }
+      await navigator.share({title:rec.code,text:summary});
+      return;
+    }
+  }catch(e){if(e?.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(summary);toast("Details copied; paste them into WhatsApp")}
+  catch(e){toast("Sharing is not available in this browser")}
+}
+function renderRecords(){
+  const c=$("recordsContainer");
+  const query=String($("v5RecordSearch")?.value||"").trim().toLowerCase();
+  const filtered=state.records.filter(r=>!query||[r.code,r.mode,r.date,r.time,r.staff,r.staffId,r.address,r.fullAddress,r.note,r.company].some(v=>String(v??"").toLowerCase().includes(query)));
+  const count=$("v5SearchCount");if(count)count.textContent=`Showing ${filtered.length} of ${state.records.length} records`;
+  if(!state.records.length){c.innerHTML='<div class="tilt-card" style="text-align:center;color:var(--muted)">No records have been saved yet.</div>';return}
+  if(!filtered.length){c.innerHTML='<div class="tilt-card" style="text-align:center;color:var(--muted)">No matching records found.</div>';return}
+  c.innerHTML=filtered.map(r=>{
+    const imgSrc=ensureRecordImageSrc(r);
+    return `
+    <div class="record-card">
+      <img class="record-img" src="${escapeHTML(imgSrc)}" alt="${escapeHTML(r.code)}" loading="lazy" onerror="this.onerror=null;this.style.display='none';if(!this.nextElementSibling||!this.nextElementSibling.classList.contains('img-fallback-note')){this.insertAdjacentHTML('afterend','<div class=&quot;img-fallback-note small-note&quot; style=&quot;padding:18px;text-align:center;color:#fca5a5&quot;>Image unavailable or failed to load</div>');}">
+      <div class="record-body">
+        <strong>#${escapeHTML(r.code)} — ${escapeHTML(r.mode)}</strong>
+        <div>${escapeHTML(r.date)} | ${escapeHTML(r.time)}</div>
+        <div>📍 Location: ${r.lat!=null&&r.lng!=null?`<a class="location-map-link" href="${escapeHTML(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.lat+","+r.lng)}`)}" target="_blank" rel="noopener noreferrer" title="Open this exact photo location in Google Maps">${escapeHTML(r.address||r.fullAddress||"View photo location on Google Maps")} ↗</a>`:escapeHTML(r.address||"GPS unavailable")}</div>
+        <div>Staff: ${escapeHTML(r.staff||"-")} ${r.staffId?"| ID: "+escapeHTML(r.staffId):""}</div>
+        <div>GPS: ${r.lat==null?"Unavailable":escapeHTML(r.lat)+", "+escapeHTML(r.lng)}</div>
+        <div>Source: ${escapeHTML(r.sourceType||"LIVE CAMERA")}</div>
+        <div>Verification: ${escapeHTML(r.verification||"Client capture")}</div>
+        <div>Integrity: ${r.integrityHash?`<span class="v5-hash">${escapeHTML(r.integrityAlgorithm||"SHA-256")}: ${escapeHTML(r.integrityHash.slice(0,24))}…</span>`:"Unavailable"}</div>
+        ${r.note?`<div>Note: ${escapeHTML(r.note)}</div>`:""}
+        ${isLocationAlert(r)?`<div style="color:#fcd34d">⚠️ ${escapeHTML(r.fakeReason||"Location verification warning")}</div>`:""}
+        <div style="color:${r.driveDeleted?"#fca5a5":r.syncStatus==="firestore_cleanup_pending"?"#fcd34d":r.syncStatus==="repair_needed"?"#fcd34d":r.syncStatus==="failed_permanent"?"#fca5a5":r.firestoreSaved?"#6ee7b7":r.driveUploaded?"#7dd3fc":"#fcd34d"}">Cloud Sync: ${r.driveDeleted?"Deleted on server (local copy kept)":r.syncStatus==="firestore_cleanup_pending"?"⚠️ Partial delete: Drive trashed, Firestore pending":r.syncStatus==="repair_needed"?"⚠️ Server state could not be verified; local copy kept":r.syncStatus==="failed_permanent"?"❌ Sync failed ("+escapeHTML(r.syncError||"Invalid record")+")":r.firestoreSaved?"Synced (Drive + Firestore)":r.driveUploaded?"Saved in Drive (Firestore pending)":(navigator.onLine===false?"Saved locally (Offline)":"Pending sync")}</div>
+        <div class="btn-row" style="margin-top:8px">
+          <button type="button" class="btn info" data-share="${escapeHTML(r.id)}">📤 Share</button>
+          ${r.driveUploaded&&!r.firestoreSaved&&!r.driveDeleted&&!NON_RETRYABLE_STATUSES.has(r.syncStatus)?`<button type="button" class="btn primary" data-retry-fs="${escapeHTML(r.id)}">🔄 Retry Firestore</button>`:""}
+          ${!r.driveUploaded&&!r.driveDeleted&&!NON_RETRYABLE_STATUSES.has(r.syncStatus)?`<button type="button" class="btn primary" data-sync="${escapeHTML(r.id)}">☁️ Sync Now</button>`:""}
+          <button type="button" class="btn danger" data-del="${escapeHTML(r.id)}">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  c.querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",()=>{const rec=state.records.find(x=>String(x.id)===String(b.dataset.share));if(rec)shareRecord(rec)}));
+  c.querySelectorAll("[data-sync]").forEach(b=>b.addEventListener("click",async()=>{const rec=state.records.find(x=>String(x.id)===String(b.dataset.sync));if(!rec)return;b.disabled=true;try{if(state.auth?.role==="staff")await ensureDeviceApproved();await syncRecordToDrive(rec)}catch(e){toast("Could not sync: "+e.message)}finally{b.disabled=false}}));
+  c.querySelectorAll("[data-retry-fs]").forEach(b=>b.addEventListener("click",async()=>{const rec=state.records.find(x=>String(x.id)===String(b.dataset.retryFs));if(!rec)return;b.disabled=true;try{if(state.auth?.role==="staff")await ensureDeviceApproved();const ok=await retryFirestoreForRecord(rec);await refreshUI();if(ok)toast("Firestore record saved")}catch(e){toast("Could not retry Firestore: "+e.message)}finally{b.disabled=false}}));
+  c.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",async()=>{
+    if(!confirm("Delete this record?"))return;
+    const rec=state.records.find(x=>String(x.id)===String(b.dataset.del));
+    if(!rec)return;
+    const prevStatus=rec.syncStatus;
+    const prevError=rec.syncError;
+    if(state.auth?.role==="admin"&&(rec.driveUploaded||rec.driveUrl||rec.serverUploadedAt)&&!rec.driveFileId){
+      rec.syncStatus="repair_needed";
+      rec.syncError="Drive upload is recorded locally but its Drive File ID is missing. Local record retained; recover the file ID before deletion.";
+      try{await dbPut(rec)}catch(ignore){}
+      await refreshUI();
+      toast("⚠️ Drive File ID missing; the record is preserved. Restore the Cloud file identity first.");
+      return;
+    }
+    if(state.auth?.role==="admin"&&(rec.driveFileId||rec.firestoreSaved||rec.cloudRecordId)){
+      const isFirestoreOnlyRecord=!rec.driveFileId;
+      const deletePayload=isFirestoreOnlyRecord
+        ?{action:"delete_drive",retryFirestoreOnly:true,recordId:rec.cloudRecordId||String(rec.id)}
+        :{action:"delete_drive",fileId:rec.driveFileId,recordId:rec.cloudRecordId||String(rec.id)};
+      try{
+        const token=await ensureToken();
+        const delResult=await postDrive({...deletePayload,idToken:token});
+        if(delResult.partialFailure){
+          rec.driveDeleted=!!delResult.driveDeleted;
+          rec.firestoreSaved=!delResult.driveDeleted;
+          rec.syncStatus="firestore_cleanup_pending";
+          rec.syncError=delResult.message||"Drive trashed, Firestore cleanup failed";
+          await dbPut(rec);
+          await refreshUI();
+          showPartialDeleteWarning(delResult.message);
+          return;
+        }
+      }catch(e){
+        rec.syncStatus="repair_needed";
+        rec.syncError="Cloud delete could not be confirmed: "+e.message;
+        try{await dbPut(rec)}catch(ignore){}
+        await refreshUI();
+        toast("⚠️ Could not confirm cloud deletion; local record was kept to avoid orphaned server data.");
+        return;
+      }
+    }
+    try{
+      await dbDelete(rec.id);
+      if(rec.image&&rec.image.startsWith("blob:")){try{URL.revokeObjectURL(rec.image);__khrRecordObjectUrls.delete(rec.image)}catch(ignore){}}
+      state.records=state.records.filter(x=>String(x.id)!==String(rec.id));
+      await refreshUI();
+      toast("Record deleted");
+    }catch(e){
+      rec.syncStatus=prevStatus;
+      rec.syncError=prevError;
+      toast("Could not delete local record: "+e.message);
+    }
+  }));
+}
+$("btnClearAll").addEventListener("click",async()=>{
+  if(!state.records.length)return;
+  if(!confirm("Delete all saved records?"))return;
+  const allRecords=[...state.records];
+  const cloudRecords=state.auth?.role==="admin"
+    ?allRecords.filter(r=>r.driveFileId||r.driveUploaded||r.firestoreSaved||r.cloudRecordId)
+    :[];
+  if(cloudRecords.length&&!confirm(`Also delete ${cloudRecords.length} cloud record(s) from Drive & Firestore?`))return;
+  let token=null;
+  if(cloudRecords.length){
+    try{token=await ensureToken()}catch(e){toast("Admin session expired; please log in again.");return}
+  }
+  const removedIds=new Set();
+  const failed=[];
+  for(const r of allRecords){
+    const isCloud=cloudRecords.some(x=>String(x.id)===String(r.id));
+    if(!isCloud){removedIds.add(String(r.id));continue}
+    if((r.driveUploaded||r.driveUrl||r.serverUploadedAt)&&!r.driveFileId){
+      r.syncStatus="repair_needed";
+      r.syncError="Drive upload is recorded locally but its Drive File ID is missing. Recover the file ID before deletion.";
+      try{await dbPut(r)}catch(saveErr){r.syncError+=" | Local status save failed: "+saveErr.message}
+      failed.push(r);
+      continue;
+    }
+    const isFirestoreOnlyRecord=!r.driveFileId;
+    const payload=isFirestoreOnlyRecord
+      ?{action:"delete_drive",idToken:token,retryFirestoreOnly:true,recordId:r.cloudRecordId||String(r.id)}
+      :{action:"delete_drive",idToken:token,fileId:r.driveFileId,recordId:r.cloudRecordId||String(r.id)};
+    try{
+      const result=await postDrive(payload);
+      if(result.partialFailure){
+        r.driveDeleted=!!result.driveDeleted;
+        r.firestoreSaved=!result.driveDeleted;
+        r.syncStatus=result.driveDeleted?"firestore_cleanup_pending":"repair_needed";
+        r.syncError=result.message||"Cloud deletion was only partially completed";
+        try{await dbPut(r)}catch(saveErr){r.syncError+=" | Local status save failed: "+saveErr.message}
+        failed.push(r);
+      }else{
+        r.driveDeleted=!!result.driveDeleted;
+        removedIds.add(String(r.id));
+      }
+    }catch(error){
+      r.syncStatus="repair_needed";
+      r.syncError="Cloud delete could not be confirmed: "+String(error&&error.message||error);
+      try{await dbPut(r)}catch(saveErr){r.syncError+=" | Local status save failed: "+saveErr.message}
+      failed.push(r);
+    }
+  }
+  try{
+    const ids=[...removedIds];
+    if(ids.length)await dbDeleteMany(ids);
+    state.records=state.records.filter(r=>!removedIds.has(String(r.id)));
+    await refreshUI();
+    if(failed.length){
+      const pending=failed.filter(r=>r.syncStatus==="firestore_cleanup_pending").length;
+      toast(`⚠️ ${failed.length} records could not be deleted; ${pending} records still require Firestore cleanup. The remaining successful records were deleted.`);
+      cloudStatus(`Delete All complete: ${removedIds.size} deleted, ${failed.length} pending. Failed records are preserved locally.`);
+      return;
+    }
+    toast("All selected records were deleted.");
+  }catch(error){
+    await refreshUI();
+    toast("Local record cleanup could not be completed: "+error.message);
+  }
+});
+function csvCell(v){const s=String(v??"").replace(/"/g,'""');return `"${/^[=+\-@\t\r]/.test(s)?"'"+s:s}"`}
+function exportCsv(){
+  const header=["Code","Mode","Date","Time","Address","Latitude","Longitude","Accuracy","Staff","Staff ID","Company","Note","Source","Verification","Integrity","Cloud Status","Drive URL"];
+  const rows=state.records.map(r=>[r.code,r.mode,r.date,r.time,r.address,r.lat,r.lng,r.accuracy,r.staff,r.staffId,r.company,r.note,r.sourceType||"LIVE CAMERA",r.verification||"",r.integrityHash||"",r.driveDeleted?"Deleted on server":r.firestoreSaved?"Synced":r.driveUploaded?"Drive only":"Pending",r.driveUrl||""].map(csvCell).join(","));
+  const blob=new Blob(["\uFEFF"+[header.map(csvCell).join(","),...rows].join("\n")],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`KHR-Timemark-${formatNow().date.replace(/\//g,"-")}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("CSV report downloaded");
+}
+$("btnExportCsv").addEventListener("click",exportCsv);$("btnQuickExport").addEventListener("click",exportCsv);
+$("btnExportJson").addEventListener("click",async()=>{
+  try{
+    if(!state.records.length){toast("No records to back up");return}
+    let actualMetaBytes=0;
+    let totalImageBytes=0;
+    const exportItems=[];
+    for(const r of state.records){
+      const imgData=await getRecordImageData(r);
+      const b64=(imgData.split(",")[1]||"").replace(/\s+/g,"");
+      const imgBytes=exactBase64ByteLength(b64);
+      totalImageBytes+=imgBytes;
+      if(totalImageBytes>MAX_BACKUP_IMAGE_BYTES)throw new Error("Backup photos exceed 15 MB. Export fewer records at a time.");
+      const metaCopy={...r};
+      delete metaCopy.image;
+      delete metaCopy.imageBlob;
+      const serializedMeta=JSON.stringify(metaCopy);
+      actualMetaBytes+=serializedMeta.length+2;
+      if(actualMetaBytes>MAX_BACKUP_BYTES)throw new Error("Backup metadata exceeds 20 MB. Export fewer records at a time.");
+      exportItems.push({id:r.id,code:r.code,mode:r.mode,date:r.date,time:r.time,iso:r.iso,createdAt:r.createdAt,address:r.address,placeName:r.placeName,fullAddress:r.fullAddress,mapUrl:r.mapUrl,lat:r.lat,lng:r.lng,accuracy:r.accuracy,staff:r.staff,staffId:r.staffId,company:r.company,note:r.note,antiFakeAlert:r.antiFakeAlert,sourceType:r.sourceType,verification:r.verification,integrityHash:r.integrityHash,integrityAlgorithm:r.integrityAlgorithm,driveUploaded:r.driveUploaded,driveFileId:r.driveFileId,driveUrl:r.driveUrl,firestoreSaved:r.firestoreSaved,syncStatus:r.syncStatus,image:imgData});
+    }
+    const blob=new Blob([JSON.stringify({version:5,exportedAt:new Date().toISOString(),records:exportItems})],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`KHR-Timemark-Backup-${Date.now()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("JSON backup downloaded");
+  }catch(e){toast("JSON backup failed: "+(e?.message||"Could not export records"))}
+});
+$("btnImportJson").addEventListener("click",()=>$("jsonInput").click());
+$("jsonInput").addEventListener("change",async e=>{
+  const f=e.target.files?.[0];if(!f)return;
+  if(f.size>MAX_BACKUP_BYTES){toast("Backup file exceeds the 20 MB limit");e.target.value="";return}
+  try{
+    const parsed=JSON.parse(await f.text()),rawList=Array.isArray(parsed)?parsed:parsed.records;
+    if(!Array.isArray(rawList))throw new Error("Invalid backup file");
+    let totalImageBytes=0;const list=[];
+    for(const r of rawList){
+      if(!validImportedRecord(r))continue;
+      const b64=(r.image.split(",")[1]||"").replace(/\s+/g,"");
+      totalImageBytes+=Math.floor(b64.length*3/4);
+      if(totalImageBytes>MAX_BACKUP_IMAGE_BYTES)throw new Error("Backup photos exceed the 15 MB limit");
+      const imageBlob=dataUrlToBlob(r.image);
+      const image=URL.createObjectURL(imageBlob);
+      __khrRecordObjectUrls.add(image);
+      list.push({...r,image,imageBlob});
+    }
+    if(!list.length)throw new Error("No valid records found in backup");
+    const existing=new Set(state.records.map(x=>String(x.id)));let added=0;
+    for(const r of list){if(!existing.has(String(r.id))){state.records.push(r);await dbPut(r);added++}}
+    state.records.sort((a,b)=>recordSortTime(b)-recordSortTime(a));
+    await refreshUI();toast(`${added} records restored`);
+  }catch(err){toast("Could not restore backup: "+err.message)}
+  e.target.value="";
+});
+$("btnSaveConfig").addEventListener("click",saveConfig);
+
+function initEnglishVoiceNote(){
+  const btn=$("btnVoiceNote"),input=$("cfgNote"),status=$("v5VoiceStatus");
+  if(!btn||!input)return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){btn.disabled=true;if(status)status.textContent="Voice typing is unavailable in this browser; you can type your note.";return}
+  let rec=null,listening=false,startValue="",typedDuringSession=false,lastInputValue="",restartAfter=0;
+  btn.addEventListener("click",()=>{
+    if(listening&&rec){try{rec.stop()}catch(e){}return}
+    if(Date.now()<restartAfter){if(status)status.textContent="The microphone is restarting; please wait a moment.";return}
+    try{
+      rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+      startValue=input.value.trim();lastInputValue=input.value;typedDuringSession=false;
+      rec.onstart=()=>{listening=true;btn.textContent="⏹️ Listening…";if(status)status.textContent="Speak in English; recognized words will be added to the note."};
+      rec.onresult=e=>{
+        let finalText="",interimText="";
+        for(let i=e.resultIndex;i<e.results.length;i++){
+          const phrase=String(e.results[i][0].transcript||"").trim();
+          if(e.results[i].isFinal){if(phrase)finalText+=(finalText?" ":"")+phrase}
+          else if(phrase)interimText+=(interimText?" ":"")+phrase;
+        }
+        if(input.value!==lastInputValue)typedDuringSession=true;
+        if(finalText&&!typedDuringSession){
+          const current=input.value.trim();
+          input.value=[current,finalText].filter(Boolean).join(" ");
+          lastInputValue=input.value;
+        }
+        if(status)status.textContent=interimText?"Listening:  "+interimText:(finalText?"Words were added to the note.":"Speak in English…");
+      };
+      rec.onerror=ev=>{if(status)status.textContent=ev.error==="not-allowed"||ev.error==="service-not-allowed"?"Microphone permission was denied; allow microphone access in Chrome Site Settings.":`Voice note stopped:  ${ev.error||"Please try again"}`};
+      rec.onend=()=>{listening=false;restartAfter=Date.now()+450;btn.textContent="🎙️ English Voice Note";if(status&&status.textContent.indexOf("Microphone permission")!==0)status.textContent=typedDuringSession?"You edited the text during recording; your typed changes were preserved.":"English voice note complete. You can save or edit it.";};
+      rec.start();
+    }catch(e){listening=false;restartAfter=Date.now()+600;btn.textContent="🎙️ English Voice Note";if(status)status.textContent="The microphone could not start; check permissions and your internet connection."}
+  });
+}
+const searchInput=$("v5RecordSearch");if(searchInput)searchInput.addEventListener("input",renderRecords);
+window.addEventListener("online",()=>{updateV5SystemStatus();retryPendingUploads(true)});
+window.addEventListener("offline",updateV5SystemStatus);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&navigator.onLine!==false)retryPendingUploads()});
+setInterval(()=>{if(!document.hidden&&navigator.onLine!==false)retryPendingUploads()},20000);
+setInterval(()=>{updateStamp();updateDashboard()},1000);
+document.addEventListener("visibilitychange",()=>{if(state.gpsCheckEnabled&&!document.hidden&&navigator.geolocation){if(!state.gps.fixTime||Date.now()-state.gps.fixTime>10000)requestGps();if(state.gpsWatch===null)startGpsWatch()}});
+setInterval(()=>{if(state.gpsCheckEnabled&&state.gps.fixTime&&Date.now()-state.gps.fixTime>GPS_STALE_AFTER_MS){const p=$("dashGpsPill");if(p){p.className="pill warn";p.textContent="GPS fix is stale · refreshing…"}if(!document.hidden)requestGps()}},15000);
+
+authLoad();
+refreshServerClock();
+safeLoad().then(()=>{
+  if(state.auth&&navigator.onLine!==false){
+    if(state.gps.lat!=null&&state.gps.lng!=null)resolvePlace(state.gps.lat,state.gps.lng,true);
+    retryPendingUploads();
+  }
+});
+initEnglishVoiceNote();
+updateStamp();if(state.gpsCheckEnabled){requestGps();startGpsWatch();}
+else{
+  const gpsCheckBox=$("gpsLocationCheckActive");
+  if(gpsCheckBox)gpsCheckBox.checked=false;
+}
+})();
+
+</script>
+</body>
+</html>
